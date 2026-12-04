@@ -179,6 +179,31 @@ test.describe("Storybook browser gate", () => {
     expect(errors).toEqual([]);
   });
 
+  test("el Dialog separa cabecera, contenido y pie, y el título no pasa bajo la X (#228)", async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(storyUrl("ui-dialog--titulo-largo"));
+      await page.getByRole("button", { name: "Cargar facturas" }).click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+
+      const titulo = (await dialog.getByRole("heading").boundingBox())!;
+      const descripcion = (await dialog.getByText("Arrastra los XML").boundingBox())!;
+      const contenido = (await dialog.getByTestId("zona-contenido").boundingBox())!;
+      const pie = (await dialog.getByRole("button", { name: "Cargar", exact: true }).boundingBox())!;
+      const cerrar = (await dialog.getByRole("button", { name: "Cerrar" }).boundingBox())!;
+
+      // Ni título ni descripción invaden la columna de la X.
+      for (const caja of [titulo, descripcion]) {
+        expect(caja.x + caja.width, `ancho ${width}`).toBeLessThanOrEqual(cerrar.x);
+      }
+      // Título y descripción son dos bloques; cabecera, contenido y pie, tres.
+      expect(descripcion.y - (titulo.y + titulo.height)).toBeGreaterThanOrEqual(6);
+      expect(contenido.y - (descripcion.y + descripcion.height)).toBeGreaterThanOrEqual(12);
+      expect(pie.y - (contenido.y + contenido.height)).toBeGreaterThanOrEqual(12);
+    }
+  });
+
   test("opens and selects an Ark Select nested inside the dialog", async ({ page }) => {
     const errors: Error[] = [];
     // El runtime de Storybook instrumenta `HTMLElement.prototype.focus` con un getter y

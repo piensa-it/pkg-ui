@@ -78,7 +78,11 @@ const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
               className,
             )}
           >
-            <div className="min-h-0 flex-1 overflow-y-auto p-inset [scrollbar-gutter:stable] [scrollbar-width:thin]">
+            <div
+              // `DialogHeader` lee esta marca para dejarle sitio a la X (#228).
+              data-close-button={hideCloseButton ? undefined : ""}
+              className="min-h-0 flex-1 overflow-y-auto p-inset [scrollbar-gutter:stable] [scrollbar-width:thin]"
+            >
               {children}
             </div>
             {hideCloseButton ? null : (
@@ -102,8 +106,26 @@ const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
 );
 Dialog.displayName = "Dialog";
 
+/**
+ * Cabecera del diálogo (#228). Se separa sola del contenido con un MARGEN
+ * inferior y no con un `gap` en el cuerpo: el cuerpo es un bloque, así que ese
+ * margen se colapsa con el `space-y-*`/`mt-*` que ya pusiera el consumidor y no
+ * queda doble. Si es lo último del diálogo, no deja hueco.
+ *
+ * Con el botón de cerrar visible reserva su sitio: la X ocupa 40 px desde
+ * `right-3`/`right-4` y el cuerpo ya rellena `p-inset`, así que `--space-2xl`
+ * (3 rem) libra la X en toda densidad. En móvil la cabecera va centrada y el
+ * relleno es simétrico para que el texto siga centrado.
+ */
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col space-y-ui-2xs text-center sm:text-left", className)} {...props} />
+  <div
+    className={cn(
+      "mb-ui-md flex flex-col gap-ui-xs text-center last:mb-0 sm:text-left",
+      "in-data-[close-button]:px-ui-2xl sm:in-data-[close-button]:pl-0",
+      className,
+    )}
+    {...props}
+  />
 );
 DialogHeader.displayName = "DialogHeader";
 
@@ -116,7 +138,7 @@ const DialogTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <ArkDialog.Title
       ref={ref}
-      className={cn("font-heading text-lg font-semibold leading-none tracking-tight", className)}
+      className={cn("font-heading text-lg font-semibold leading-snug tracking-tight", className)}
       {...props}
     />
   ),

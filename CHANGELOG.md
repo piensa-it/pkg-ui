@@ -33,6 +33,13 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
+## [Unreleased]
+
+### Changed
+
+- **`Dialog` separa sola su cabecera, su contenido y su pie** (#228). `DialogHeader` trae un margen inferior `mb-ui-md` (sin margen si es lo último del diálogo), deja sitio al botón de cerrar (`px-ui-2xl` en móvil, `pr-ui-2xl` desde `sm`, solo si la X está visible) y separa título y descripción con `gap-ui-xs`; `DialogTitle` pasa de `leading-none` a `leading-snug`. El mismo interlineado y separación llegan al `AlertDialog` imperativo, y `SheetHeader` deja sitio a la X de la hoja (`pr-ui-md`).
+  - **Qué revisar al subir:** si ya separabas la cabecera con `space-y-*` o `mt-*` en el contenido, no queda doble: los márgenes del cuerpo se colapsan. Si `DialogHeader` y el contenido viven dentro de un contenedor `flex`/`grid` con `gap-*`, ahí sí se suman (el `gap` no se colapsa con márgenes): quita ese `gap` o pasa `className="mb-0"` a la cabecera. Si un título de diálogo tuyo necesitaba `leading-none`, pásalo por `className`.
+
 ## [1.8.0] - 2026-10-15
 
 ### Changed

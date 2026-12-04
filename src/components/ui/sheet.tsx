@@ -217,7 +217,9 @@ const SheetHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex flex-col space-y-2 text-left", className)}
+    // `pr-ui-md`: la X (16 px en `right-4`) cae dentro del `p-6` de la hoja;
+    // sin este relleno un título largo pasaba por debajo de ella (#228).
+    className={cn("flex flex-col gap-ui-xs pr-ui-md text-left", className)}
     {...props}
   />
 );

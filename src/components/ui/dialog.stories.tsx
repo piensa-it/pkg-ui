@@ -46,6 +46,48 @@ export const Default: Story = {
 };
 
 /**
+ * Cabecera, contenido y pie sin una sola clase de espaciado del consumidor
+ * (#228): el diálogo los separa solo, el título y la descripción largos no
+ * pasan por debajo de la X, y el título se lee como un bloque aparte.
+ * Cubierto por el gate de navegador en tests/browser/storybook.spec.ts.
+ */
+export const TituloLargo: Story = {
+  name: "Título y descripción largos",
+  render: () => {
+    const Demo = () => {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Cargar facturas</Button>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogHeader>
+              <DialogTitle>Cargar facturas de compra de proveedores nacionales y del exterior</DialogTitle>
+              <DialogDescription>
+                Arrastra los XML o ZIP de la DIAN. Validamos cada documento antes de registrarlo y te avisamos de los
+                que tengan errores.
+              </DialogDescription>
+            </DialogHeader>
+            <div
+              data-testid="zona-contenido"
+              className="flex h-32 items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground"
+            >
+              Suelta aquí tus archivos
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                Cancelar
+              </Button>
+              <Button onClick={() => setOpen(false)}>Cargar</Button>
+            </DialogFooter>
+          </Dialog>
+        </>
+      );
+    };
+    return <Demo />;
+  },
+};
+
+/**
  * Reproducción del hallazgo de app-lynx (historial-tecnico §30.4): un overlay de Ark
  * (Select) dentro del Dialog de la librería. Cubierto por el gate de navegador en
  * tests/browser/storybook.spec.ts — el desplegable debe abrir, permitir elegir y no

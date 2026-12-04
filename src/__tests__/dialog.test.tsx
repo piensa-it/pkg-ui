@@ -45,6 +45,50 @@ describe("Dialog — subpartes de composición", () => {
     expect(screen.getByTestId("footer")).toContainElement(screen.getByRole("button", { name: "Cancelar" }));
   });
 
+  // #228: la cabecera se separa sola del contenido, deja sitio a la X y el
+  // título no va pegado a la descripción. jsdom no mide; se fija el contrato de
+  // clases, y el gate de navegador mide la geometría real.
+  it("DialogHeader se separa del contenido con un margen de token, salvo si es lo último (#228)", () => {
+    render(
+      <Dialog open onOpenChange={() => {}}>
+        <DialogHeader data-testid="header">
+          <DialogTitle>Título</DialogTitle>
+        </DialogHeader>
+      </Dialog>,
+    );
+    expect(screen.getByTestId("header")).toHaveClass("mb-ui-md", "last:mb-0", "gap-ui-xs");
+  });
+
+  it("DialogHeader deja sitio al botón de cerrar solo cuando el botón está (#228)", () => {
+    const { unmount } = render(
+      <Dialog open onOpenChange={() => {}}>
+        <DialogHeader data-testid="header" />
+      </Dialog>,
+    );
+    const cuerpo = screen.getByTestId("header").parentElement!;
+    expect(cuerpo).toHaveAttribute("data-close-button");
+    expect(screen.getByTestId("header").className).toMatch(/in-data-\[close-button\]:px-/);
+    unmount();
+
+    render(
+      <Dialog open onOpenChange={() => {}} hideCloseButton>
+        <DialogHeader data-testid="header" />
+      </Dialog>,
+    );
+    expect(screen.getByTestId("header").parentElement).not.toHaveAttribute("data-close-button");
+  });
+
+  it("DialogTitle tiene un interlineado legible, no leading-none (#228)", () => {
+    render(
+      <Dialog open onOpenChange={() => {}}>
+        <DialogTitle>Título</DialogTitle>
+      </Dialog>,
+    );
+    const titulo = screen.getByRole("heading", { name: "Título" });
+    expect(titulo).not.toHaveClass("leading-none");
+    expect(titulo).toHaveClass("leading-snug");
+  });
+
   it("DialogHeader y DialogFooter reenvían className", () => {
     render(
       <Dialog open onOpenChange={() => {}}>

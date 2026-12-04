@@ -110,8 +110,8 @@ function AlertDialogHost() {
               dialogContentAnimation,
             )}
           >
-            <div className="flex flex-col space-y-1.5 text-center sm:text-left">
-              <ArkDialog.Title className="font-heading text-lg font-semibold leading-none tracking-tight">
+            <div className="flex flex-col gap-ui-xs text-center sm:text-left">
+              <ArkDialog.Title className="font-heading text-lg font-semibold leading-snug tracking-tight">
                 {current?.title}
               </ArkDialog.Title>
               {current?.description ? (
