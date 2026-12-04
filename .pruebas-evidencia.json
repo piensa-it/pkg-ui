@@ -1,14 +1,14 @@
 {
   "_lee_esto": "Constancia de que lint, tipos, pruebas con cobertura, contrato, paquete, React 18, Storybook y la suite de navegador pasaron en verde antes de este commit, dentro de la imagen de Playwright del CI, para que GitHub Actions no las repita. Se genera sola con `npm run pruebas`; no se edita a mano. Ver DEPLOYMENT.md.",
   "version_formato": 2,
-  "hash": "fa66330e8837c953a297c385ab1506261aa8665dbbf7b787360453d56196e678",
+  "hash": "d3a902295e4212b726ff9fc0f145d00960e8c88ebb694d34c579b19a13121d78",
   "playwright": "1.62.1",
   "pruebas": {
-    "pasaron": 129,
+    "pasaron": 130,
     "inestables": 0,
     "omitidas": 0,
     "fallaron": 0,
-    "duracion_ms": 107461
+    "duracion_ms": 114931
   },
   "verificaciones": {
     "auditoria": true,
@@ -18,19 +18,19 @@
     "contrato": true,
     "paquete": true,
     "react18": true,
-    "unitarias_pasaron": 1059,
+    "unitarias_pasaron": 1062,
     "storybook": true
   },
-  "generada": "2026-10-15T21:52:10.342Z",
+  "generada": "2026-12-04T21:26:23.635Z",
   "generada_por": {
     "nombre": "Andrés Montoya",
-    "correo": "amontoyag8@gmail.com",
-    "maquina": "MacBook-Air-2.attlocal.net"
+    "correo": "andres.montoya@piensait.com",
+    "maquina": "AM-MacBook-Air-M4.local"
   },
   "entorno": {
     "imagen": "mcr.microsoft.com/playwright:v1.62.1-noble",
     "nodo": "v24.18.1",
     "arquitectura": "arm64"
   },
-  "commit_al_generar": "b0c3f4b32303dcc90643e33a584a70055999954d"
+  "commit_al_generar": "3dd5d7df3866e6b783d5f4183269ea35906c50bc"
 }
