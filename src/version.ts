@@ -13,7 +13,7 @@ export interface LibraryRelease {
 }
 
 /** Versión compilada del paquete. Debe coincidir con `package.json`. */
-export const UI_LIBRARY_VERSION = "1.9.0";
+export const UI_LIBRARY_VERSION = "1.10.0";
 
 /**
  * Notas de migración de la 1.0.0 (#150), ya escritas y listas — pendientes
@@ -39,6 +39,14 @@ export const UI_LIBRARY_RELEASES: readonly LibraryRelease[] = [
   {
     version: UI_LIBRARY_VERSION,
     channel: "current",
+    migration: [
+      "Solo añade: subir no requiere cambios de código. Hay un estilo nuevo, «Afiche» (`data-ui-look=\"poster\"`): esquinas rectas, sombra dura, trazo de tinta y botones que se hunden al pulsar. También hay una fuente de titulares opcional, Anton (`data-ui-font=\"anton\"`). Los dos son elegibles: sin elegirlos, todo se ve igual. Si tu app tiene un selector de estilos con una lista propia, añade `poster`.",
+    ],
+  },
+  {
+    version: "1.9.0",
+    channel: "maintenance",
+    publishedAt: "2026-12-04",
     migration: [
       "Cambia cómo se ve, no cómo se usa: el `Dialog` separa solo su cabecera, su contenido y su pie, y el título ya no pasa por debajo de la X (#228). Si separabas la cabecera con `space-y-*` o `mt-*`, no queda doble: los márgenes se colapsan y puedes quitarlos. Si `DialogHeader` y el contenido viven dentro de un `flex`/`grid` con `gap-*`, ahí sí se suman: quita ese `gap` o pasa `className=\"mb-0\"` a la cabecera.",
     ],
