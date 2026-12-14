@@ -20,7 +20,7 @@ Hoy esa forma vive solo en la web, escrita a mano. Se quiere:
 Entra:
 
 - Estilo visual nuevo `data-ui-look="poster"`.
-- Seis tokens de forma nuevos que los componentes leen; `classic` los fija al
+- Seis tokens nuevos de trazo, pulsación y titulares; `:root` los fija al
   valor que equivale a hoy.
 - Fuente de titulares opcional `data-ui-font="anton"`.
 - Dos páginas de documentación en Storybook: «Lineamiento gráfico» y «Voz y tono».
@@ -43,49 +43,57 @@ en `BUNDLED_LOOKS` (`src/lib/appearance-presets.ts`) con su miniatura en
 ### Contrato de tokens
 
 La lista cerrada de `looks.css` («neutros, forma, sombra, menú») se amplía con
-un grupo **trazo y pulsación**. Se documenta en la cabecera del archivo.
+un grupo **trazo y pulsación**. Se documenta en la cabecera del archivo y en la
+lista `allowed` de `design-tokens.test.ts`.
 
-| Token | Qué gobierna | `classic` (= hoy) | `poster` |
+| Token | Qué gobierna | `:root` (= hoy) | `poster` |
 |---|---|---|---|
 | `--radius` | radio base (existente) | `0.625rem` | `0.125rem` |
-| `--shadow-raised` | sombra de superficie elevada (existente) | la actual | `6px 6px 0 hsl(var(--foreground))` |
 | `--shadow-sm` | sombra pequeña (existente) | la actual | `3px 3px 0 hsl(var(--foreground))` |
-| `--stroke` | grosor de borde de tarjetas, paneles y controles | `1px` | `2px` |
-| `--stroke-color` | color de ese borde | sin declarar: cada pieza usa `var(--stroke-color, <su borde actual>)` | `hsl(var(--foreground))` |
-| `--shadow-control` | sombra de botones sólidos y de contorno | `none` | `4px 4px 0 hsl(var(--primary))` |
-| `--press-offset` | desplazamiento al pulsar; la sombra se acorta lo mismo | `0px` | `2px` |
-| `--heading-case` | `text-transform` de `font-heading` | `none` | `uppercase` |
-| `--heading-tracking` | `letter-spacing` de `font-heading` | `normal` | `0.02em` |
+| `--shadow-raised` | sombra de superficie elevada (existente) | la actual | `6px 6px 0 hsl(var(--foreground))` |
+| `--surface-border`, `--raised-border`, `--input` | color de borde (existentes, neutros) | los actuales | tinta: `0 0% 10%` en claro, `0 0% 85%` en oscuro |
+| `--stroke` (nuevo) | grosor de borde de tarjetas, paneles y controles | `1px` | `2px` |
+| `--shadow-control` (nuevo) | sombra de botón `solid`, `surface`, `destructive` | `var(--shadow-sm)` | `4px 4px 0 hsl(var(--foreground))` |
+| `--shadow-control-active` (nuevo) | esa sombra al pulsar | `var(--shadow-control)` | `2px 2px 0 hsl(var(--foreground))` |
+| `--press-offset` (nuevo) | desplazamiento del botón al pulsar | `0px` | `2px` |
+| `--heading-case` (nuevo) | `text-transform` de `font-heading` | sin declarar | `uppercase` |
+| `--heading-tracking` (nuevo) | `letter-spacing` de `font-heading` | sin declarar | `0.02em` |
 
 Reglas:
 
-- `classic` no redefine nada: los valores de la columna «= hoy» se declaran en
-  `:root` (salvo `--stroke-color`, que se deja sin declarar para que cada pieza
-  caiga a su propio borde) y deben producir **exactamente** el render actual.
-- `poster` en oscuro (`.dark`) invierte la tinta: bordes y sombras en
-  `--foreground` claro sobre fondo oscuro, que es el «escenario» de la web.
-- Neutros: `poster` conserva los de `classic` (el crema de la web es color de
-  la web, no forma).
+- `classic` no redefine nada. Con los valores de `:root` el render es
+  **idéntico** al de hoy: `--shadow-control` vale lo que ya llevaban esos
+  botones (`shadow-sm`), y `--heading-*` sin declarar hacen que su propiedad
+  herede, igual que hoy.
+- El color del borde lo dan los neutros de borde que un estilo ya puede mover;
+  no hace falta un token de color nuevo. `--border` (separadores de tabla y
+  menú) **no** pasa a tinta: líneas finas de 1 px siguen siendo discretas.
+- `poster` en oscuro invierte la tinta por sí solo: las sombras usan
+  `hsl(var(--foreground))`, que en `.dark` es claro.
+- Neutros de fondo: `poster` declara los mismos valores que `classic` (la
+  prueba exige que cada estilo declare sus neutros).
 
 ### Componentes que leen los tokens nuevos
 
-Sin cambio de anatomía ni de props. Cada uno cambia su clase de borde, sombra o
-pulsación para apoyarse en el token:
+Sin cambio de anatomía ni de props:
 
-- `Button` (variantes `default`, `outline`, `secondary`, `destructive`;
-  **no** `ghost` ni `link`): `shadow-[var(--shadow-control)]` y, en `:active`,
-  `translate(var(--press-offset), var(--press-offset))`.
-- `Card`, `Stat`, `Chart` con marco, marco de `DataTable`: borde `--stroke` /
-  `--stroke-color`.
-- `Input`, `Textarea`, `Select`, `MultiSelect`, `DatePicker`, `AutoComplete`:
-  borde `--stroke`. El color de borde de los controles **no** pasa a
-  `--stroke-color`: el estado (foco, inválido) sigue mandando.
-- `Dialog`, `Sheet`, `Popover`, `Menu`: borde y sombra del panel.
-- `Badge`: borde `--stroke`.
-- Titulares: la utilidad `font-heading` aplica `--heading-case` y
-  `--heading-tracking`.
+- `Button` (receta `src/lib/recipes/button.ts`): `solid`, `surface` y
+  `destructive` cambian `shadow-sm` por `shadow-(--shadow-control)` y suman
+  `active:shadow-(--shadow-control-active)` y
+  `active:translate-x-(--press-offset) active:translate-y-(--press-offset)`.
+  `outline`, `subtle`, `plain` y `link` no llevan sombra (como hoy).
+- Grosor `border-(length:--stroke)` en: `Card`, `Stat`, el marco de
+  `DataTable`, el panel de `Dialog`, `Sheet` (su lado), `Popover`, el panel de
+  `field-control` (Select, MultiSelect, DatePicker, AutoComplete) y las
+  variantes `outline`/`surface` de `field-control` e `input`.
+  El color de borde de los controles en foco o inválidos sigue mandando.
+- Titulares: regla base `.font-heading { text-transform: var(--heading-case);
+  letter-spacing: var(--heading-tracking); }` en `globals.css`. Una utilidad
+  `tracking-*` explícita en el componente sigue ganando.
+- `Badge` queda fuera: sus variantes son de borde transparente.
 
-Con `prefers-reduced-motion`, `--press-offset` no anima (sin transición).
+Con `prefers-reduced-motion` el desplazamiento no anima (la transición del
+botón ya la apaga `interactiveTransition`).
 
 ## 2. Fuente `anton`
 
@@ -131,11 +139,12 @@ dura: un error que cuesta dinero o datos siempre va en **estudio**.
 - `src/__tests__/design-tokens.test.ts`: `poster` entra en la comprobación de
   contraste AA de cada estilo, en claro y oscuro (bordes de tinta incluidos).
 - Prueba unitaria: los tokens nuevos están declarados en `:root` con los valores
-  «= hoy», y `poster` los redefine.
-- Captura de referencia Linux nueva: la vitrina de superficies y la de controles
-  en `poster`, claro y oscuro.
-- Garantía de opt-in: **ninguna** captura de referencia existente cambia. Si una
-  cambia, `classic` no quedó idéntico y es un error del cambio.
+  «= hoy» (y `--heading-*` sin declarar), y `poster` los redefine.
+- La captura de estilos (`looks-*.png`) incluye `poster`, en claro y oscuro.
+- Garantía de opt-in: **ninguna** captura de referencia existente cambia, salvo
+  `looks-light.png` y `looks-dark.png`, que muestran todos los estilos uno al
+  lado del otro y ganan la columna de `poster`. Cualquier otra que cambie es una
+  regresión de `classic`.
 - `revisar-api-publica` antes del release: se espera *minor* (tokens y opciones
   nuevos, sin props ni exports eliminados).
 
