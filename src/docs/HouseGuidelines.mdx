@@ -1,0 +1,56 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Matriz from "./PosterShowcase.stories";
+
+<Meta title="Casa Piensa IT/Lineamiento gráfico" />
+
+# Lineamiento gráfico
+
+Piensa IT es una casa de productos —CoreLink, Lynx, Deliver, AdapterDian,
+DocsGen…— y cada uno tiene su color. Lo que los hace reconocibles como de la
+misma casa no es el color: es la **forma**.
+
+## Qué es de la casa y qué es de cada producto
+
+| De la casa (compartido) | De cada producto (libre) |
+|---|---|
+| Esquinas rectas | Paleta (`data-ui-palette`) |
+| Sombra dura, sin difuminar | Ilustración y escenografía |
+| Trazo de tinta en tarjetas y controles | Imágenes y fotografía |
+| Botones que se hunden al pulsar | Densidad (`<UiProvider density>`) |
+| Titulares en mayúscula | Fuente del texto corrido |
+
+Todo eso es el estilo **Afiche** (`data-ui-look="poster"`). Es elegible: quien
+no lo pide sigue en `classic` y no ve ningún cambio.
+
+<Canvas of={Matriz.PosterMatrix} />
+
+## Cuándo usarlo
+
+- **Sí, completo**: webs públicas, landings de producto, onboarding y pantallas
+  de bienvenida. Con `data-ui-font="anton"` para los titulares.
+- **Sí, con moderación**: productos operativos (un ERP, un CRM). Sombras y
+  trazo, sí; titulares en Anton, solo en el encabezado de página. En una
+  pantalla de captura con veinte campos, el texto corrido sigue en Geist.
+- **No**: dentro de un documento que se imprime o se envía (una factura en
+  PDF, un correo transaccional). Ahí manda la legibilidad.
+
+## Reglas de forma
+
+1. **Una sola sombra dura por plano.** Una tarjeta con sombra dentro de otra
+   con sombra se lee como ruido. Si anidas, la de dentro va sin sombra
+   (`shadow-none`).
+2. **Anton solo en titulares cortos.** Es condensada: un título de más de ocho
+   palabras se lee peor. Para un título largo, mejor Geist en negrita.
+3. **La mayúscula es del titular, no del párrafo.** El estilo solo la aplica a
+   `font-heading`; no la pongas a mano en textos largos.
+4. **El color sigue siendo del producto.** No copies el rojo de piensait.com en
+   CoreLink: elige la paleta del producto y deja que la forma haga de casa.
+
+## Cómo activarlo
+
+```tsx
+<html data-ui-look="poster" data-ui-font="anton" data-ui-palette="ruby">
+```
+
+O deja que la persona lo elija en `AppearanceSettings` con la sección `look`
+(«Afiche») y la sección `font` («Anton (titulares)»).
