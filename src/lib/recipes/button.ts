@@ -4,12 +4,16 @@ import { focusRingOutside } from "./focus";
 import { disabledStyles, interactiveTransition } from "./interactive";
 
 /**
- * Sombra y pulsación de los botones con cuerpo. En `classic` es la `shadow-sm`
- * de siempre y no se mueve; el estilo `poster` la vuelve una sombra dura que se
- * acorta mientras el botón «se hunde» (ver looks.css).
+ * Sombra y pulsación de los botones con cuerpo. La única clase de sombra es la
+ * base: en `classic` cae a la `shadow-sm` de siempre. Al pulsar solo se
+ * reapunta la variable `--shadow-control` a `--shadow-control-active`; en
+ * `classic` esa no existe, así que vuelve a caer a `shadow-sm` y nada cambia.
+ * El estilo `poster` sí la define (sombra dura más corta, ver looks.css). Como
+ * no hay clase de sombra en `active:`, un `shadow-none` del consumidor la quita
+ * por completo y no reaparece al pulsar.
  */
 const pressable =
-  "shadow-[var(--shadow-control,var(--shadow-sm))] active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
+  "shadow-[var(--shadow-control,var(--shadow-sm))] active:[--shadow-control:var(--shadow-control-active)] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
 
 /**
  * Variantes semánticas inspiradas en Park UI: solid, subtle, surface, outline, plain.

@@ -11,7 +11,7 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
     it(`${variant}: sombra y pulsación por token`, () => {
       const classes = buttonVariants({ variant }).split(" ");
       expect(classes).toContain("shadow-[var(--shadow-control,var(--shadow-sm))]");
-      expect(classes).toContain("active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))]");
+      expect(classes).toContain("active:[--shadow-control:var(--shadow-control-active)]");
       expect(classes).toContain("active:translate-x-(--press-offset)");
       expect(classes).toContain("active:translate-y-(--press-offset)");
       expect(classes).not.toContain("shadow-sm");
@@ -28,5 +28,6 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
     const classes = cn(buttonVariants({ variant: "solid" }), "shadow-none").split(" ");
     expect(classes).not.toContain("shadow-[var(--shadow-control,var(--shadow-sm))]");
     expect(classes).toContain("shadow-none");
+    expect(classes.filter((c) => c.startsWith("shadow-["))).toEqual([]);
   });
 });
