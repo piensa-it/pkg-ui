@@ -241,7 +241,7 @@ describe("tokens de trazo y pulsación (estilo poster)", () => {
 
   it("los titulares leen --heading-case y --heading-tracking", () => {
     expect(css).toMatch(
-      /\.font-heading\s*\{\s*text-transform:\s*var\(--heading-case\);\s*letter-spacing:\s*var\(--heading-tracking\);\s*\}/,
+      /\.font-heading\s*\{\s*text-transform:\s*var\(--heading-case\);\s*letter-spacing:\s*var\(--heading-tracking\);/,
     );
   });
 });
@@ -277,6 +277,10 @@ describe("estilo poster", () => {
 });
 
 describe("fuente de titulares anton", () => {
+  it("los titulares no sintetizan negrita (Anton solo trae peso 400)", () => {
+    expect(css).toMatch(/\.font-heading\s*\{[^}]*font-synthesis-weight:\s*none;/);
+  });
+
   it("cambia solo --font-heading; el texto corrido sigue en la fuente de fábrica", () => {
     const start = css.indexOf('[data-ui-font="anton"] {');
     expect(start).toBeGreaterThan(-1);

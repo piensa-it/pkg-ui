@@ -505,5 +505,9 @@
   .font-heading {
     text-transform: var(--heading-case);
     letter-spacing: var(--heading-tracking);
+    /* Anton solo tiene peso 400: sin esto, un `font-semibold` la engrosa a
+       mano y se ve borrosa. Las fuentes variables de fábrica traen todos los
+       pesos, así que en ellas no cambia nada. */
+    font-synthesis-weight: none;
   }
 }
