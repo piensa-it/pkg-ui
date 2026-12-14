@@ -177,13 +177,16 @@
     /* Sombra asociada a cada nivel. `ground` no lleva: es el fondo. */
     --shadow-surface: var(--shadow-sm);
     --shadow-raised: var(--shadow-md);
-    /* Trazo y pulsación (#estilo poster). Con estos valores el render es el de
-       siempre; un estilo (`data-ui-look`) los redefine. `--heading-case` y
-       `--heading-tracking` NO se declaran: sin valor, `text-transform` y
-       `letter-spacing` heredan, que es exactamente lo de hoy. */
+    /* Trazo y pulsación (estilo poster). Con estos valores el render es el de
+       siempre; un estilo (`data-ui-look`) los redefine.
+       NO se declaran aquí, a propósito:
+       - `--shadow-control` y `--shadow-control-active`: si valieran
+         `var(--shadow-sm)` en :root, se resolverían en la raíz y un estilo que
+         apaga `--shadow-sm` más abajo (`flat`, `deep`) no lo vería. El botón
+         cae a `var(--shadow-sm)` en su propia clase, donde sí se resuelve bien.
+       - `--heading-case` y `--heading-tracking`: sin valor, `text-transform` y
+         `letter-spacing` heredan, que es exactamente lo de hoy. */
     --stroke: 1px;
-    --shadow-control: var(--shadow-sm);
-    --shadow-control-active: var(--shadow-control);
     --press-offset: 0px;
 
     --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;

@@ -141,8 +141,8 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
   for (const variant of ["solid", "surface", "destructive"] as const) {
     it(`${variant}: sombra y pulsación por token`, () => {
       const classes = buttonVariants({ variant }).split(" ");
-      expect(classes).toContain("shadow-(--shadow-control)");
-      expect(classes).toContain("active:shadow-(--shadow-control-active)");
+      expect(classes).toContain("shadow-[var(--shadow-control,var(--shadow-sm))]");
+      expect(classes).toContain("active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))]");
       expect(classes).toContain("active:translate-x-(--press-offset)");
       expect(classes).toContain("active:translate-y-(--press-offset)");
       expect(classes).not.toContain("shadow-sm");
@@ -160,7 +160,7 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
 - [ ] **Step 2: Ver que falla**
 
 Run: `npx vitest run src/__tests__/poster-look.test.tsx --maxWorkers=1`
-Expected: FAIL en `solid`, `surface`, `destructive` (`expected [...] to include 'shadow-(--shadow-control)'`).
+Expected: FAIL en `solid`, `surface`, `destructive` (`expected [...] to include 'shadow-[var(--shadow-control,var(--shadow-sm))]'`).
 
 - [ ] **Step 3: Implementar**
 
@@ -173,7 +173,7 @@ En `src/lib/recipes/button.ts`, sobre las variantes, declarar la pieza común y 
  * acorta mientras el botón «se hunde» (ver looks.css).
  */
 const pressable =
-  "shadow-(--shadow-control) active:shadow-(--shadow-control-active) active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
+  "shadow-[var(--shadow-control,var(--shadow-sm))] active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
 ```
 
 y reemplazar las tres variantes:
@@ -197,11 +197,11 @@ Añadir a `poster-look.test.tsx` y correr de nuevo:
 import { cn } from "../lib/utils";
 
 it("un className del consumidor sigue pudiendo quitar la sombra", () => {
-  expect(cn(buttonVariants({ variant: "solid" }), "shadow-none")).not.toContain("shadow-(--shadow-control)");
+  expect(cn(buttonVariants({ variant: "solid" }), "shadow-none")).not.toContain("--shadow-control,");
 });
 ```
 
-Expected: PASS. Si FALLA, `tailwind-merge` no reconoce `shadow-(--x)` como grupo `shadow`: añadir en `src/lib/utils.ts`, dentro de `classGroups`, `shadow: [{ shadow: [(v: string) => /^\(--[a-z0-9-]+\)$/.test(v)] }]` y volver a correr.
+Expected: PASS (`tailwind-merge` reconoce `shadow-[var(...)]` como sombra arbitraria). Si FALLA, añadir en `src/lib/utils.ts`, dentro de `classGroups`, `shadow: [{ shadow: [(v: string) => /^\[var\(--shadow-/.test(v)] }]` y volver a correr.
 
 - [ ] **Step 5: Commit**
 

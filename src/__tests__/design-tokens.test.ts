@@ -224,9 +224,12 @@ describe("paletas incluidas", () => {
 describe("tokens de trazo y pulsación (estilo poster)", () => {
   it("declara en :root los valores que equivalen al render de hoy", () => {
     expect(light["--stroke"]).toBe("1px");
-    expect(light["--shadow-control"]).toBe("var(--shadow-sm)");
-    expect(light["--shadow-control-active"]).toBe("var(--shadow-control)");
     expect(light["--press-offset"]).toBe("0px");
+  });
+
+  it("no declara --shadow-control en :root: se resolvería en la raíz y flat/deep no podrían apagarla", () => {
+    expect(light["--shadow-control"]).toBeUndefined();
+    expect(light["--shadow-control-active"]).toBeUndefined();
   });
 
   it("no declara --heading-* en :root: sin valor, la propiedad hereda como hoy", () => {
