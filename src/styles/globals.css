@@ -177,6 +177,14 @@
     /* Sombra asociada a cada nivel. `ground` no lleva: es el fondo. */
     --shadow-surface: var(--shadow-sm);
     --shadow-raised: var(--shadow-md);
+    /* Trazo y pulsación (#estilo poster). Con estos valores el render es el de
+       siempre; un estilo (`data-ui-look`) los redefine. `--heading-case` y
+       `--heading-tracking` NO se declaran: sin valor, `text-transform` y
+       `letter-spacing` heredan, que es exactamente lo de hoy. */
+    --stroke: 1px;
+    --shadow-control: var(--shadow-sm);
+    --shadow-control-active: var(--shadow-control);
+    --press-offset: 0px;
 
     --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
     /* Una sola familia evita cambios de métricas entre títulos y controles.
@@ -484,5 +492,10 @@
   /* El `body` es el nivel `ground`: la página. Todo lo demás se apoya en él. */
   body {
     @apply bg-ground text-foreground font-sans;
+  }
+  /* Titulares: un estilo puede pedir mayúsculas y tracking (ver looks.css). */
+  .font-heading {
+    text-transform: var(--heading-case);
+    letter-spacing: var(--heading-tracking);
   }
 }

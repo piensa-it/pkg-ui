@@ -220,3 +220,23 @@ describe("paletas incluidas", () => {
     expect(BUNDLED_PALETTES.map((p) => p.id)).toEqual([...PALETTES]);
   });
 });
+
+describe("tokens de trazo y pulsación (estilo poster)", () => {
+  it("declara en :root los valores que equivalen al render de hoy", () => {
+    expect(light["--stroke"]).toBe("1px");
+    expect(light["--shadow-control"]).toBe("var(--shadow-sm)");
+    expect(light["--shadow-control-active"]).toBe("var(--shadow-control)");
+    expect(light["--press-offset"]).toBe("0px");
+  });
+
+  it("no declara --heading-* en :root: sin valor, la propiedad hereda como hoy", () => {
+    expect(light["--heading-case"]).toBeUndefined();
+    expect(light["--heading-tracking"]).toBeUndefined();
+  });
+
+  it("los titulares leen --heading-case y --heading-tracking", () => {
+    expect(css).toMatch(
+      /\.font-heading\s*\{\s*text-transform:\s*var\(--heading-case\);\s*letter-spacing:\s*var\(--heading-tracking\);\s*\}/,
+    );
+  });
+});
