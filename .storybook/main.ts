@@ -1,6 +1,7 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import path from "path";
 import { fileURLToPath } from "url";
+import remarkGfm from "remark-gfm";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -23,7 +24,12 @@ const seoHead = () => `
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
   addons: [
-    "@storybook/addon-docs",
+    {
+      // Tablas de Markdown (GFM) en las páginas MDX: sin esto, una tabla
+      // `| a | b |` se pinta como texto con barras.
+      name: "@storybook/addon-docs",
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
     "@storybook/addon-a11y",
   ],
   core: {
