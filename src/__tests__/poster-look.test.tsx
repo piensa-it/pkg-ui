@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { buttonVariants } from "../lib/recipes/button";
+import { PosterMatrixView } from "../docs/poster-matrix";
 import { cn } from "../lib/utils";
 
 /**
@@ -58,4 +60,15 @@ describe("el grosor del borde sale de --stroke", () => {
       expect(readFileSync(path.resolve(process.cwd(), file), "utf8")).toMatch(pattern);
     });
   }
+});
+
+describe("matriz de estilos", () => {
+  it("la matriz pinta formulario, tablero y landing en classic y en poster", () => {
+    render(<PosterMatrixView />);
+    expect(screen.getAllByRole("region", { name: /^(Clásico|Afiche)$/ })).toHaveLength(2);
+    expect(screen.getByRole("region", { name: "Afiche" })).toHaveAttribute("data-ui-look", "poster");
+    expect(screen.getAllByRole("heading", { name: "Nueva factura" })).toHaveLength(2);
+    expect(screen.getAllByRole("heading", { name: "Ventas del mes" })).toHaveLength(2);
+    expect(screen.getAllByRole("heading", { name: "Software que suena en tu negocio" })).toHaveLength(2);
+  });
 });
