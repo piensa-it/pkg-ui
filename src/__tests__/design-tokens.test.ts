@@ -44,7 +44,7 @@ const lightnessOf = (token: string) => Number.parseFloat(token.split(/\s+/)[2]);
  * ve la página. `classic` no redefine nada y equivale al tema a secas.
  */
 const looksCss = readFileSync(path.resolve(process.cwd(), "src/styles/looks.css"), "utf8");
-const LOOKS = ["soft", "deep", "flat"] as const;
+const LOOKS = ["soft", "deep", "flat", "poster"] as const;
 
 function lookTokens(look: (typeof LOOKS)[number], scope: "light" | "dark"): Record<string, string> {
   const selector = scope === "light" ? `[data-ui-look="${look}"] {` : `.dark [data-ui-look="${look}"]`;
@@ -161,6 +161,8 @@ describe("estilos visuales (data-ui-look)", () => {
     "--raised", "--raised-border", "--border", "--input",
     "--muted", "--secondary", "--accent",
     "--radius", "--shadow-sm", "--shadow-raised",
+    "--stroke", "--shadow-control", "--shadow-control-active", "--press-offset",
+    "--heading-case", "--heading-tracking",
     "--sidebar-active", "--sidebar-active-foreground", "--sidebar-active-bar",
   ]);
 
@@ -241,5 +243,35 @@ describe("tokens de trazo y pulsación (estilo poster)", () => {
     expect(css).toMatch(
       /\.font-heading\s*\{\s*text-transform:\s*var\(--heading-case\);\s*letter-spacing:\s*var\(--heading-tracking\);\s*\}/,
     );
+  });
+});
+
+describe("estilo poster", () => {
+  it("recta, con sombra dura, trazo doble, botón que se hunde y titulares en mayúscula", () => {
+    const p = lookTokens("poster", "light");
+    expect(p["--radius"]).toBe("0.125rem");
+    expect(p["--shadow-raised"]).toBe("6px 6px 0 hsl(var(--foreground))");
+    expect(p["--shadow-sm"]).toBe("3px 3px 0 hsl(var(--foreground))");
+    expect(p["--stroke"]).toBe("2px");
+    expect(p["--shadow-control"]).toBe("4px 4px 0 hsl(var(--foreground))");
+    expect(p["--shadow-control-active"]).toBe("2px 2px 0 hsl(var(--foreground))");
+    expect(p["--press-offset"]).toBe("2px");
+    expect(p["--heading-case"]).toBe("uppercase");
+    expect(p["--heading-tracking"]).toBe("0.02em");
+  });
+
+  it("no toca la identidad: ni --primary ni primeros planos", () => {
+    for (const scope of ["light", "dark"] as const) {
+      const p = lookTokens("poster", scope);
+      for (const name of ["--primary", "--foreground", "--muted-foreground"]) {
+        expect(p[name], `${name} en ${scope}`).toBeUndefined();
+      }
+    }
+  });
+
+  it("los bordes de superficie y de control van en tinta, el separador no", () => {
+    expect(lookTokens("poster", "light")["--raised-border"]).toBe("0 0% 10%");
+    expect(lookTokens("poster", "dark")["--raised-border"]).toBe("0 0% 85%");
+    expect(lookTokens("poster", "light")["--border"]).toBe(light["--border"]);
   });
 });

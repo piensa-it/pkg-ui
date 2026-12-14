@@ -30,13 +30,13 @@ describe("AppearanceSettings · qué ofrece", () => {
     expect(within(grupo("Densidad")).getAllByRole("radio")).toHaveLength(3);
   });
 
-  it("el estilo visual se ofrece solo al pedirlo, con los cuatro estilos y su miniatura real", () => {
+  it("el estilo visual se ofrece solo al pedirlo, con los cinco estilos y su miniatura real", () => {
     montar();
     expect(screen.queryByRole("radiogroup", { name: "Estilo" })).not.toBeInTheDocument();
 
     montar({ sections: ["look"], value: { ...base, look: "soft" } });
     const estilos = within(grupo("Estilo")).getAllByRole("radio");
-    expect(estilos).toHaveLength(4);
+    expect(estilos).toHaveLength(5);
     expect(within(grupo("Estilo")).getByRole("radio", { name: /Suave/ })).toHaveAttribute("aria-checked", "true");
     // La miniatura lleva el estilo puesto: es el estilo real, no una copia.
     expect(within(grupo("Estilo")).getByRole("radio", { name: /Plano/ }).querySelector('[data-ui-look="flat"]')).not.toBeNull();

@@ -16,6 +16,8 @@
  *             --secondary, --accent
  *   forma     --radius
  *   sombra    --shadow-sm, --shadow-raised
+ *   trazo y   --stroke, --shadow-control, --shadow-control-active,
+ *   pulsación --press-offset, --heading-case, --heading-tracking
  *   menú      --sidebar-active, --sidebar-active-foreground, --sidebar-active-bar
  *
  * Nada de identidad: `--primary` y compañía son de la paleta. Los primeros
@@ -137,6 +139,51 @@
   --raised-border: 0 0% 24%;
   --border: 0 0% 22%;
   --input: 0 0% 24%;
+  --muted: 0 0% 16%;
+  --secondary: 0 0% 17%;
+  --accent: 0 0% 20%;
+}
+
+/* ── poster ─────────────────────────────────────────────────────────────────
+   La forma de la casa (www.piensait.com): esquinas rectas, sombra dura sin
+   difuminar, trazo doble en tinta, botones que se hunden al pulsar y titulares
+   en mayúscula. No toca el color: va con cualquier paleta. Los neutros de fondo
+   son los de `classic`; lo que cambia es el borde, que pasa a tinta. `--border`
+   (separadores de tabla y menú) se queda fino y gris a propósito. */
+[data-ui-look="poster"] {
+  --ground: 0 0% 96%;
+  --surface: 0 0% 98%;
+  --surface-hover: 0 0% 95%;
+  --surface-border: 0 0% 10%;
+  --raised: 0 0% 100%;
+  --raised-border: 0 0% 10%;
+  --border: 0 0% 87%;
+  --input: 0 0% 10%;
+  --muted: 0 0% 92%;
+  --secondary: 0 0% 92%;
+  --accent: 0 0% 89%;
+  --radius: 0.125rem;
+  --shadow-sm: 3px 3px 0 hsl(var(--foreground));
+  --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  --stroke: 2px;
+  --shadow-control: 4px 4px 0 hsl(var(--foreground));
+  --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
+  --press-offset: 2px;
+  --heading-case: uppercase;
+  --heading-tracking: 0.02em;
+}
+
+/* En oscuro la tinta se invierte sola (las sombras usan --foreground, que en
+   .dark es claro); aquí solo los neutros y el color de borde. */
+:is(.dark [data-ui-look="poster"], .dark[data-ui-look="poster"]) {
+  --ground: 0 0% 7%;
+  --surface: 0 0% 10%;
+  --surface-hover: 0 0% 14%;
+  --surface-border: 0 0% 85%;
+  --raised: 0 0% 13%;
+  --raised-border: 0 0% 85%;
+  --border: 0 0% 22%;
+  --input: 0 0% 85%;
   --muted: 0 0% 16%;
   --secondary: 0 0% 17%;
   --accent: 0 0% 20%;

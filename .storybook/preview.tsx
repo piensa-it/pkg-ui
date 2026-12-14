@@ -162,6 +162,7 @@ const preview: Preview = {
           { value: "soft", title: "Suave" },
           { value: "deep", title: "Profundo" },
           { value: "flat", title: "Plano" },
+          { value: "poster", title: "Afiche" },
         ],
         dynamicTitle: true,
       },

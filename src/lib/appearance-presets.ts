@@ -23,7 +23,7 @@ export const FONT_PRESETS: readonly { id: string; label: string }[] = [
 ];
 
 /**
- * Los cuatro estilos visuales, con su nombre. `classic` es el de fábrica y
+ * Los cinco estilos visuales, con su nombre. `classic` es el de fábrica y
  * no redefine ningún token. Ver `looks.css`.
  */
 export const BUNDLED_LOOKS: readonly { id: string; label: string }[] = [
@@ -31,4 +31,5 @@ export const BUNDLED_LOOKS: readonly { id: string; label: string }[] = [
   { id: "soft", label: "Suave" },
   { id: "deep", label: "Profundo" },
   { id: "flat", label: "Plano" },
+  { id: "poster", label: "Afiche" },
 ];
