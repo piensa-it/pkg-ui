@@ -42,6 +42,9 @@ const twMerge = extendTailwindMerge({
       w: [{ w: CONTROL_HEIGHTS }],
       "min-w": [{ "min-w": CONTROL_HEIGHTS }],
       duration: [{ duration: DURATIONS }],
+      // `shadow-[var(--shadow-...)]` (sombra de control por token) no lo
+      // reconoce tailwind-merge de fábrica; sin esto `shadow-none` no la anula.
+      shadow: [{ shadow: [(v: string) => /^\[var\(--shadow-/.test(v)] }],
     },
   },
 });

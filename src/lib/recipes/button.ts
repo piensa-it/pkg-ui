@@ -4,6 +4,14 @@ import { focusRingOutside } from "./focus";
 import { disabledStyles, interactiveTransition } from "./interactive";
 
 /**
+ * Sombra y pulsación de los botones con cuerpo. En `classic` es la `shadow-sm`
+ * de siempre y no se mueve; el estilo `poster` la vuelve una sombra dura que se
+ * acorta mientras el botón «se hunde» (ver looks.css).
+ */
+const pressable =
+  "shadow-[var(--shadow-control,var(--shadow-sm))] active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
+
+/**
  * Variantes semánticas inspiradas en Park UI: solid, subtle, surface, outline, plain.
  */
 export const buttonVariants = cva(
@@ -18,14 +26,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        solid: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:bg-primary/95",
+        solid: `bg-primary text-primary-foreground ${pressable} hover:bg-primary/90 active:bg-primary/95`,
         subtle: "bg-subtle text-subtle-foreground hover:bg-subtle-hover active:bg-subtle-hover",
         surface:
-          "border border-surface-border bg-surface text-foreground shadow-sm hover:border-border hover:bg-surface-hover active:bg-surface-hover",
+          `border border-surface-border bg-surface text-foreground ${pressable} hover:border-border hover:bg-surface-hover active:bg-surface-hover`,
         outline:
           "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
         plain: "text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 active:bg-destructive/95",
+        destructive: `bg-destructive text-destructive-foreground ${pressable} hover:bg-destructive/90 active:bg-destructive/95`,
         link: "text-primary underline-offset-4 shadow-none hover:underline",
       },
       size: {
