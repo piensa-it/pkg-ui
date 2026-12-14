@@ -53,23 +53,33 @@ lista `allowed` de `design-tokens.test.ts`.
 | `--shadow-raised` | sombra de superficie elevada (existente) | la actual | `6px 6px 0 hsl(var(--foreground))` |
 | `--surface-border`, `--raised-border`, `--input` | color de borde (existentes, neutros) | los actuales | tinta: `0 0% 10%` en claro, `0 0% 85%` en oscuro |
 | `--stroke` (nuevo) | grosor de borde de tarjetas, paneles y controles | `1px` | `2px` |
-| `--shadow-control` (nuevo) | sombra de botón `solid`, `surface`, `destructive` | `var(--shadow-sm)` | `4px 4px 0 hsl(var(--foreground))` |
-| `--shadow-control-active` (nuevo) | esa sombra al pulsar | `var(--shadow-control)` | `2px 2px 0 hsl(var(--foreground))` |
-| `--press-offset` (nuevo) | desplazamiento del botón al pulsar | `0px` | `2px` |
+| `--shadow-control` (nuevo) | sombra de botón `solid`, `surface`, `destructive` | sin declarar (el botón cae a `var(--shadow-sm)` en su clase) | `4px 4px 0 hsl(var(--foreground))` |
+| `--shadow-control-active` (nuevo) | esa sombra al pulsar | sin declarar | `2px 2px 0 hsl(var(--foreground))` |
+| `--press-offset` (nuevo) | desplazamiento del botón al pulsar | sin declarar (el `transform` queda en `none`) | `2px` |
 | `--heading-case` (nuevo) | `text-transform` de `font-heading` | sin declarar | `uppercase` |
 | `--heading-tracking` (nuevo) | `letter-spacing` de `font-heading` | sin declarar | `0.02em` |
 
 Reglas:
 
 - `classic` no redefine nada. Con los valores de `:root` el render es
-  **idéntico** al de hoy: `--shadow-control` vale lo que ya llevaban esos
-  botones (`shadow-sm`), y `--heading-*` sin declarar hacen que su propiedad
-  herede, igual que hoy.
+  **idéntico** al de hoy. Solo `--stroke: 1px` se declara en `:root`; los demás
+  tokens nuevos se dejan **sin declarar** a propósito:
+  - un `var(--shadow-sm)` declarado en `:root` se resolvería en la raíz, y un
+    estilo que apaga `--shadow-sm` más abajo (`flat`, `deep`) no lo vería. Por
+    eso el botón lleva la caída en su clase:
+    `shadow-[var(--shadow-control,var(--shadow-sm))]`;
+  - sin `--press-offset`, el `transform` de pulsación es inválido y queda en
+    `none`;
+  - sin `--heading-*`, `text-transform` y `letter-spacing` heredan.
 - El color del borde lo dan los neutros de borde que un estilo ya puede mover;
   no hace falta un token de color nuevo. `--border` (separadores de tabla y
   menú) **no** pasa a tinta: líneas finas de 1 px siguen siendo discretas.
-- `poster` en oscuro invierte la tinta por sí solo: las sombras usan
-  `hsl(var(--foreground))`, que en `.dark` es claro.
+- `poster` en oscuro invierte la tinta: las sombras usan
+  `hsl(var(--foreground))`. El bloque oscuro también cubre una franja `.dark`
+  dentro de un poster y redeclara ahí las sombras, que si no quedarían con la
+  tinta negra del ancestro.
+- Anton solo trae peso 400: `[data-ui-font="anton"] .font-heading` lleva
+  `font-synthesis-weight: none` para que un `font-semibold` no la engrose a mano.
 - Neutros de fondo: `poster` declara los mismos valores que `classic` (la
   prueba exige que cada estilo declare sus neutros).
 
@@ -78,10 +88,14 @@ Reglas:
 Sin cambio de anatomía ni de props:
 
 - `Button` (receta `src/lib/recipes/button.ts`): `solid`, `surface` y
-  `destructive` cambian `shadow-sm` por `shadow-(--shadow-control)` y suman
-  `active:shadow-(--shadow-control-active)` y
-  `active:translate-x-(--press-offset) active:translate-y-(--press-offset)`.
-  `outline`, `subtle`, `plain` y `link` no llevan sombra (como hoy).
+  `destructive` cambian `shadow-sm` por
+  `shadow-[var(--shadow-control,var(--shadow-sm))]`. Al pulsar
+  (`active:`) solo se reapunta `--shadow-control` a `--shadow-control-active`
+  (no hay otra clase de sombra, así un `shadow-none` del consumidor no
+  reaparece) y se aplica `transform: translate(var(--press-offset), …)`. Se usa
+  `transform` y no `translate-*` para no pisar el `translate` propio del
+  consumidor. `outline` lleva el trazo pero no sombra; `subtle`, `plain` y
+  `link` no cambian.
 - Grosor `border-(length:--stroke)` en: `Card`, `Stat`, el marco de
   `DataTable`, el panel de `Dialog`, `Sheet` (su lado), `Popover`, el panel de
   `field-control` (Select, MultiSelect, DatePicker, AutoComplete) y las
@@ -142,13 +156,18 @@ dura: un error que cuesta dinero o datos siempre va en **estudio**.
   «= hoy» (y `--heading-*` sin declarar), y `poster` los redefine.
 - La captura de estilos (`looks-*.png`) incluye `poster`, en claro y oscuro.
 - Garantía de opt-in: **ninguna** captura de referencia existente cambia, salvo
-  `looks-light.png` y `looks-dark.png`, que muestran todos los estilos uno al
-  lado del otro y ganan la columna de `poster`. Cualquier otra que cambie es una
-  regresión de `classic`.
+  `looks-*.png` (la vitrina gana la columna de `poster`) y
+  `appearance-settings-*.png` (el panel gana las opciones Afiche y Anton).
+  Cualquier otra que cambie es una regresión de `classic`.
 - `revisar-api-publica` antes del release: se espera *minor* (tokens y opciones
   nuevos, sin props ni exports eliminados).
 
 ## Riesgos
+
+- **Estilos anidados dentro de `poster`**: un `data-ui-look="deep"` dentro de
+  un poster hereda los tokens nuevos (trazo doble, mayúsculas), igual que ya
+  heredaba `--radius`. Es poco habitual; se resolvería con que cada estilo
+  redeclare los valores por defecto.
 
 - **Regresión silenciosa en `classic`** al cambiar clases de borde/sombra por
   tokens: lo cubren las capturas existentes, que no deben moverse.

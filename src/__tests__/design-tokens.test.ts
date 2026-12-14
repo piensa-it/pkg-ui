@@ -226,12 +226,13 @@ describe("paletas incluidas", () => {
 describe("tokens de trazo y pulsación (estilo poster)", () => {
   it("declara en :root los valores que equivalen al render de hoy", () => {
     expect(light["--stroke"]).toBe("1px");
-    expect(light["--press-offset"]).toBe("0px");
   });
 
   it("no declara --shadow-control en :root: se resolvería en la raíz y flat/deep no podrían apagarla", () => {
     expect(light["--shadow-control"]).toBeUndefined();
     expect(light["--shadow-control-active"]).toBeUndefined();
+    // Sin valor, el transform del botón al pulsar es inválido y queda en none.
+    expect(light["--press-offset"]).toBeUndefined();
   });
 
   it("no declara --heading-* en :root: sin valor, la propiedad hereda como hoy", () => {
@@ -277,8 +278,9 @@ describe("estilo poster", () => {
 });
 
 describe("fuente de titulares anton", () => {
-  it("los titulares no sintetizan negrita (Anton solo trae peso 400)", () => {
-    expect(css).toMatch(/\.font-heading\s*\{[^}]*font-synthesis-weight:\s*none;/);
+  it("los titulares en Anton no sintetizan negrita (solo trae peso 400); las demás fuentes no cambian", () => {
+    expect(css).toMatch(/\[data-ui-font="anton"\] \.font-heading[^{]*\{\s*font-synthesis-weight:\s*none;/);
+    expect(css).not.toMatch(/\.font-heading\s*\{[^}]*font-synthesis-weight/);
   });
 
   it("cambia solo --font-heading; el texto corrido sigue en la fuente de fábrica", () => {

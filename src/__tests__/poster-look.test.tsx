@@ -16,8 +16,9 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
       const classes = buttonVariants({ variant }).split(" ");
       expect(classes).toContain("shadow-[var(--shadow-control,var(--shadow-sm))]");
       expect(classes).toContain("active:[--shadow-control:var(--shadow-control-active)]");
-      expect(classes).toContain("active:translate-x-(--press-offset)");
-      expect(classes).toContain("active:translate-y-(--press-offset)");
+      // `transform`, no `translate-*`: no pisa el `translate` propio del consumidor.
+      expect(classes).toContain("active:[transform:translate(var(--press-offset),var(--press-offset))]");
+      expect(classes.some((c) => c.includes("translate-x") || c.includes("translate-y"))).toBe(false);
       expect(classes).not.toContain("shadow-sm");
     });
   }

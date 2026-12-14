@@ -11,9 +11,14 @@ import { disabledStyles, interactiveTransition } from "./interactive";
  * El estilo `poster` sí la define (sombra dura más corta, ver looks.css). Como
  * no hay clase de sombra en `active:`, un `shadow-none` del consumidor la quita
  * por completo y no reaparece al pulsar.
+ *
+ * El hundimiento usa `transform`, no las utilidades `translate-*`: estas usan la
+ * propiedad `translate`, así que un `-translate-y-1/2` del consumidor (una flecha
+ * de carrusel) no se pisa al pulsar. `--press-offset` solo lo declara un estilo;
+ * sin él, la declaración es inválida y `transform` queda en `none`, como hoy.
  */
 const pressable =
-  "shadow-[var(--shadow-control,var(--shadow-sm))] active:[--shadow-control:var(--shadow-control-active)] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
+  "shadow-[var(--shadow-control,var(--shadow-sm))] active:[--shadow-control:var(--shadow-control-active)] active:[transform:translate(var(--press-offset),var(--press-offset))]";
 
 /**
  * Variantes semánticas inspiradas en Park UI: solid, subtle, surface, outline, plain.

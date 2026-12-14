@@ -173,9 +173,11 @@
   --heading-tracking: 0.02em;
 }
 
-/* En oscuro la tinta se invierte sola (las sombras usan --foreground, que en
-   .dark es claro); aquí solo los neutros y el color de borde. */
-:is(.dark [data-ui-look="poster"], .dark[data-ui-look="poster"]) {
+/* Oscuro. También cubre una franja `.dark` DENTRO de un poster (una banda
+   oscura en una landing): las sombras se resolvieron en el ancestro con su
+   tinta —negra en tema claro, invisible sobre la franja—, así que se vuelven
+   a declarar aquí para tomar el --foreground claro de la franja. */
+:is(.dark [data-ui-look="poster"], .dark[data-ui-look="poster"], [data-ui-look="poster"] .dark) {
   --ground: 0 0% 7%;
   --surface: 0 0% 10%;
   --surface-hover: 0 0% 14%;
@@ -187,4 +189,8 @@
   --muted: 0 0% 16%;
   --secondary: 0 0% 17%;
   --accent: 0 0% 20%;
+  --shadow-sm: 3px 3px 0 hsl(var(--foreground));
+  --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  --shadow-control: 4px 4px 0 hsl(var(--foreground));
+  --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
 }
