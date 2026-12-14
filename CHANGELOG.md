@@ -33,6 +33,21 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
+## [Unreleased]
+
+### Added
+
+- **Estilo `poster` («Afiche»): la forma de la casa Piensa IT, elegible.** Esquinas rectas, sombra dura sin difuminar, trazo doble en tinta, botones que se hunden al pulsar y titulares en mayúscula. No toca el color: combina con cualquier paleta, en claro y oscuro. Se activa con `data-ui-look="poster"` o desde `AppearanceSettings` (sección `look`).
+- **Fuente de titulares `anton`** (`data-ui-font="anton"`): solo cambia `--font-heading`; el texto corrido conserva la fuente de fábrica.
+- **Tokens nuevos de trazo y pulsación**: `--stroke` y `--press-offset` (declarados en `:root` con el valor de siempre), más `--shadow-control`, `--shadow-control-active`, `--heading-case` y `--heading-tracking`, que solo declara un estilo. Sin estilo, el render es idéntico al de antes: lo comprueban las capturas de referencia.
+- **Documentación de la casa** en Storybook: «Casa Piensa IT / Lineamiento gráfico», «Casa Piensa IT / Voz y tono» (registros *escenario* y *estudio*) y la matriz «Clásico frente a Afiche».
+
+### Changed
+
+- `.font-heading` ya no sintetiza negrita (`font-synthesis-weight: none`). Las fuentes de fábrica son variables y traen todos los pesos, así que no cambia nada en ellas; solo afecta a una fuente de titulares propia que tenga un único peso, que ahora se ve con su peso real en vez de engrosada a mano.
+
+  - **Qué revisar al subir:** nada, si no eliges `poster`. Si tu app tiene un selector de estilos con una lista propia, añade `poster`; si pasas `texts` a `AppearanceSettings`, puedes añadir `poster`.
+
 ## [1.9.0] - 2026-12-04
 
 ### Changed
