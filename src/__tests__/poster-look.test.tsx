@@ -49,6 +49,7 @@ const PIEZAS: Array<[string, RegExp]> = [
   ["src/lib/recipes/field-control.ts", /outline: "border-\(length:--stroke\) border-input/],
   ["src/lib/recipes/input.ts", /outline: "border-\(length:--stroke\) border-input/],
   ["src/lib/recipes/button.ts", /`border-\(length:--stroke\) border-surface-border/],
+  ["src/lib/recipes/button.ts", /"border-\(length:--stroke\) border-input bg-transparent text-foreground/],
 ];
 
 describe("el grosor del borde sale de --stroke", () => {

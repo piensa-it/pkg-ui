@@ -35,7 +35,7 @@ export const buttonVariants = cva(
         surface:
           `border-(length:--stroke) border-surface-border bg-surface text-foreground ${pressable} hover:border-border hover:bg-surface-hover active:bg-surface-hover`,
         outline:
-          "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
+          "border-(length:--stroke) border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
         plain: "text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
         destructive: `bg-destructive text-destructive-foreground ${pressable} hover:bg-destructive/90 active:bg-destructive/95`,
         link: "text-primary underline-offset-4 shadow-none hover:underline",
