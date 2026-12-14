@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buttonVariants } from "../lib/recipes/button";
 import { cn } from "../lib/utils";
@@ -30,4 +32,29 @@ describe("Button lee la sombra y la pulsación del estilo", () => {
     expect(classes).toContain("shadow-none");
     expect(classes.filter((c) => c.startsWith("shadow-["))).toEqual([]);
   });
+});
+
+/**
+ * Cada pieza con borde de contenedor o de control debe usar el grosor del
+ * token. Se lee la fuente: una regresión es volver a escribir `border` a secas
+ * en estas líneas.
+ */
+const PIEZAS: Array<[string, RegExp]> = [
+  ["src/components/ui/card.tsx", /rounded-lg border-\(length:--stroke\) border-raised-border/],
+  ["src/components/ui/stat.tsx", /rounded-lg border-\(length:--stroke\) bg-raised/],
+  ["src/components/ui/data-table.tsx", /rounded-lg border-\(length:--stroke\) border-raised-border bg-card/],
+  ["src/components/ui/dialog.tsx", /rounded-t-xl border-\(length:--stroke\) border-surface-border/],
+  ["src/components/ui/popover.tsx", /rounded-lg border-\(length:--stroke\) border-surface-border/],
+  ["src/components/ui/sheet.tsx", /"border-r-\(length:--stroke\)"/],
+  ["src/lib/recipes/field-control.ts", /outline: "border-\(length:--stroke\) border-input/],
+  ["src/lib/recipes/input.ts", /outline: "border-\(length:--stroke\) border-input/],
+  ["src/lib/recipes/button.ts", /`border-\(length:--stroke\) border-surface-border/],
+];
+
+describe("el grosor del borde sale de --stroke", () => {
+  for (const [file, pattern] of PIEZAS) {
+    it(file, () => {
+      expect(readFileSync(path.resolve(process.cwd(), file), "utf8")).toMatch(pattern);
+    });
+  }
 });

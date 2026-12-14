@@ -931,7 +931,7 @@ function DataTable<TValue extends DataTableValue>({
   };
 
   return (
-    <div className={cn("w-full overflow-hidden rounded-lg border border-raised-border bg-card shadow-sm", className)}>
+    <div className={cn("w-full overflow-hidden rounded-lg border-(length:--stroke) border-raised-border bg-card shadow-sm", className)}>
       {title ||
       description ||
       actions ||

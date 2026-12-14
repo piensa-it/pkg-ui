@@ -120,7 +120,7 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
         // para un contenedor de prosa o un formulario. Aquí dentro hay un
         // rótulo corto, una cifra y una línea de contexto, y seis de estas en
         // fila con el relleno de un diálogo se leen como un tablero vacío.
-        className={cn("@container flex gap-ui-sm rounded-lg border bg-raised p-inset-compact shadow-raised", styles.border, className)}
+        className={cn("@container flex gap-ui-sm rounded-lg border-(length:--stroke) bg-raised p-inset-compact shadow-raised", styles.border, className)}
         {...props}
       >
         <dl className="flex min-w-0 flex-1 flex-col gap-ui-2xs">

@@ -15,8 +15,8 @@ export const inputVariants = cva(
   {
     variants: {
       variant: {
-        outline: "border border-input bg-transparent shadow-sm",
-        surface: "border border-surface-border bg-surface shadow-sm hover:bg-surface-hover",
+        outline: "border-(length:--stroke) border-input bg-transparent shadow-sm",
+        surface: "border-(length:--stroke) border-surface-border bg-surface shadow-sm hover:bg-surface-hover",
         subtle: "border border-transparent bg-subtle shadow-sm hover:bg-subtle-hover",
       },
       size: {
@@ -44,8 +44,8 @@ export const textareaVariants = cva(
   {
     variants: {
       variant: {
-        outline: "border border-input bg-transparent shadow-sm",
-        surface: "border border-surface-border bg-surface shadow-sm hover:bg-surface-hover",
+        outline: "border-(length:--stroke) border-input bg-transparent shadow-sm",
+        surface: "border-(length:--stroke) border-surface-border bg-surface shadow-sm hover:bg-surface-hover",
         subtle: "border border-transparent bg-subtle shadow-sm hover:bg-subtle-hover",
       },
       size: {

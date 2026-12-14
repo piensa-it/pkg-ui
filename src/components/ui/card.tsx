@@ -7,7 +7,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     /* `border-raised-border` es el borde de toda superficie elevada, y lleva una
        pizca de la marca: la mezcla vive en el preset de Tailwind, no aquí. Ver el
        comentario de `raised.border` en `tailwind-preset.js`. */
-    <div ref={ref} className={cn("rounded-lg border border-raised-border bg-raised text-raised-foreground shadow-sm", className)} {...props} />
+    <div ref={ref} className={cn("rounded-lg border-(length:--stroke) border-raised-border bg-raised text-raised-foreground shadow-sm", className)} {...props} />
   ),
 );
 Card.displayName = "Card";

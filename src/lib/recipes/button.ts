@@ -33,7 +33,7 @@ export const buttonVariants = cva(
         solid: `bg-primary text-primary-foreground ${pressable} hover:bg-primary/90 active:bg-primary/95`,
         subtle: "bg-subtle text-subtle-foreground hover:bg-subtle-hover active:bg-subtle-hover",
         surface:
-          `border border-surface-border bg-surface text-foreground ${pressable} hover:border-border hover:bg-surface-hover active:bg-surface-hover`,
+          `border-(length:--stroke) border-surface-border bg-surface text-foreground ${pressable} hover:border-border hover:bg-surface-hover active:bg-surface-hover`,
         outline:
           "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",
         plain: "text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent/80",

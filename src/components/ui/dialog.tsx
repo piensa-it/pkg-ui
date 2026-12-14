@@ -72,7 +72,7 @@ const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
               // relleno dentro. Así la barra queda a un lado del contenido y no
               // pegada a la esquina redondeada, donde se veía como un borde
               // cuadrado. El botón de cierre queda fijo en la esquina.
-              "relative flex max-h-[calc(100dvh-1rem)] w-full flex-col overflow-hidden rounded-t-xl border border-surface-border bg-raised shadow-lg outline-hidden sm:max-w-lg sm:rounded-xl",
+              "relative flex max-h-[calc(100dvh-1rem)] w-full flex-col overflow-hidden rounded-t-xl border-(length:--stroke) border-surface-border bg-raised shadow-lg outline-hidden sm:max-w-lg sm:rounded-xl",
               elevationRing,
               dialogContentAnimation,
               className,
