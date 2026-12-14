@@ -173,7 +173,7 @@ En `src/lib/recipes/button.ts`, sobre las variantes, declarar la pieza común y 
  * acorta mientras el botón «se hunde» (ver looks.css).
  */
 const pressable =
-  "shadow-[var(--shadow-control,var(--shadow-sm))] active:shadow-[var(--shadow-control-active,var(--shadow-control,var(--shadow-sm)))] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
+  "shadow-[var(--shadow-control,var(--shadow-sm))] active:[--shadow-control:var(--shadow-control-active)] active:translate-x-(--press-offset) active:translate-y-(--press-offset)";
 ```
 
 y reemplazar las tres variantes:
