@@ -22,3 +22,13 @@
   font-weight: 100 1000;
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
 }
+
+/* Anton: solo para titulares (`data-ui-font="anton"`). Condensada y en una
+   sola grosura; la guía «Lineamiento gráfico» dice dónde no usarla. */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/anton/files/anton-latin-400-normal.woff2") format("woff2");
+}

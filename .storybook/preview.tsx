@@ -116,6 +116,7 @@ const preview: Preview = {
           { value: "light", title: "Claro" },
           { value: "dark", title: "Oscuro" },
           { value: "system", title: "Sistema" },
+          { value: "anton", title: "Anton (titulares)" },
         ],
         dynamicTitle: true,
       },

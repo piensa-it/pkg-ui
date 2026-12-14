@@ -13,7 +13,7 @@ export interface AppearanceValue {
   theme: AppearanceTheme;
   /** Identificador de una paleta incluida (`indigo`, `ocean`…) o de una propia pasada en `palettes`. */
   palette: string;
-  /** `geist`, `inter`, `dm-sans` o `system`. */
+  /** `geist`, `inter`, `dm-sans`, `system` o `anton`. */
   font: string;
   density: UiDensity;
   /**
@@ -164,8 +164,8 @@ export const AppearanceSettings = React.forwardRef<HTMLDivElement, AppearanceSet
           <Section title={text.font}>
             {FONT_PRESETS.map((font) => (
               <Option key={font.id} label={font.label} selected={value.font === font.id} onSelect={() => set("font", font.id)}>
-                {/* El nombre, escrito en la propia tipografía. */}
-                <span data-ui-font={font.id} className="flex h-10 items-center font-sans text-ui-title-sm font-semibold text-foreground">
+                {/* El nombre, escrito en la tipografía de titulares (en las de fábrica es la misma que la del texto). */}
+                <span data-ui-font={font.id} className="flex h-10 items-center font-heading text-ui-title-sm font-semibold text-foreground">
                   Aa
                 </span>
               </Option>

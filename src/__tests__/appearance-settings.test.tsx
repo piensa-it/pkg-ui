@@ -26,7 +26,7 @@ describe("AppearanceSettings · qué ofrece", () => {
     montar();
     expect(within(grupo("Tema")).getAllByRole("radio")).toHaveLength(3);
     expect(within(grupo("Color")).getAllByRole("radio")).toHaveLength(8);
-    expect(within(grupo("Tipografía")).getAllByRole("radio")).toHaveLength(4);
+    expect(within(grupo("Tipografía")).getAllByRole("radio")).toHaveLength(5);
     expect(within(grupo("Densidad")).getAllByRole("radio")).toHaveLength(3);
   });
 

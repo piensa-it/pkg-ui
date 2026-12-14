@@ -14,12 +14,13 @@ export const BUNDLED_PALETTES: readonly { id: string; label: string }[] = [
   { id: "sun", label: "Sol" },
 ];
 
-/** Los cuatro presets tipográficos, con su nombre. */
+/** Los cinco presets tipográficos, con su nombre. */
 export const FONT_PRESETS: readonly { id: string; label: string }[] = [
   { id: "geist", label: "Geist" },
   { id: "inter", label: "Inter" },
   { id: "dm-sans", label: "DM Sans" },
   { id: "system", label: "Del sistema" },
+  { id: "anton", label: "Anton (titulares)" },
 ];
 
 /**

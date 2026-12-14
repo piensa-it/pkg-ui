@@ -272,6 +272,11 @@
     --font-heading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
+  /* Solo titulares: el texto corrido conserva la fuente de fábrica. */
+  [data-ui-font="anton"] {
+    --font-heading: "Anton", Impact, "Arial Narrow", sans-serif;
+  }
+
   /**
    * Carácter del menú lateral (`AppShell`).
    *

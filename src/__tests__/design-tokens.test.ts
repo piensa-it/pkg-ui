@@ -275,3 +275,13 @@ describe("estilo poster", () => {
     expect(lookTokens("poster", "light")["--border"]).toBe(light["--border"]);
   });
 });
+
+describe("fuente de titulares anton", () => {
+  it("cambia solo --font-heading; el texto corrido sigue en la fuente de fábrica", () => {
+    const start = css.indexOf('[data-ui-font="anton"] {');
+    expect(start).toBeGreaterThan(-1);
+    const block = css.slice(start, css.indexOf("}", start));
+    expect(block).toMatch(/--font-heading:\s*"Anton"/);
+    expect(block).not.toMatch(/--font-sans/);
+  });
+});
