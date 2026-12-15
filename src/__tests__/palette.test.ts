@@ -78,9 +78,12 @@ describe("palettes.css · las paletas incluidas respetan su propio contrato", ()
     // Es el mismo fallo, cometido en casa: si una paleta de fábrica tocara
     // `--accent`, cada aplicación que la use hereda hover teñidos.
     const declarados = [...fuente.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]);
-    const fuera = [...new Set(declarados)].filter(
-      (token) => !THEMABLE_TOKENS.includes(token as (typeof THEMABLE_TOKENS)[number]),
-    );
+    // El realce (`--highlight`, #240) también es identidad de marca, pero no se
+    // deriva del primario: lo declaran las paletas incluidas y `createPalette`
+    // no lo emite (una paleta propia hereda el realce de fábrica). Por eso no
+    // está en `THEMABLE_TOKENS`, cuyo tipo obliga a `createPalette` a devolverlo.
+    const permitidos: readonly string[] = [...THEMABLE_TOKENS, "--highlight", "--highlight-foreground"];
+    const fuera = [...new Set(declarados)].filter((token) => !permitidos.includes(token));
     expect(fuera).toEqual([]);
   });
 
