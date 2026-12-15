@@ -1,0 +1,45 @@
+/* Cinta infinita (marquee.tsx). Ark UI no trae animación: solo deja las
+   variables --marquee-* en la raíz y marca las copias con data-clone. */
+
+@keyframes ui-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-translate, -100%));
+  }
+}
+
+/* Solo se anima tras hidratar (data-ready): el HTML de servidor es una fila
+   quieta y legible, sin saltos cuando Ark mide el contenido. */
+[data-ui-marquee][data-ready] [data-scope="marquee"][data-part="content"] {
+  animation: ui-marquee-scroll var(--marquee-duration) linear var(--marquee-delay) var(--marquee-loop-count);
+}
+
+[data-ui-marquee][data-ready] [data-scope="marquee"][data-part="content"][data-reverse] {
+  animation-direction: reverse;
+}
+
+[data-ui-marquee][data-paused] [data-scope="marquee"][data-part="content"] {
+  animation-play-state: paused;
+}
+
+/* Reducir movimiento: sin animación, una sola copia y scroll horizontal. Cubre
+   también el HTML previo a la hidratación (la rama de React ya lo resuelve
+   después). Los estilos en línea de Ark piden !important. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-marquee] {
+    overflow-x: auto !important;
+    contain: none !important;
+  }
+
+  [data-ui-marquee] [data-scope="marquee"][data-part="content"] {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  [data-ui-marquee] [data-scope="marquee"][data-part="content"][data-clone],
+  [data-ui-marquee] [data-scope="marquee"][data-part="edge"] {
+    display: none !important;
+  }
+}

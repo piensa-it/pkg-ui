@@ -43,6 +43,7 @@ export {
   type SkeletonTableProps,
 } from "./components/ui/skeleton";
 export { Stagger, type StaggerProps } from "./components/ui/stagger";
+export { Marquee, type MarqueeProps, type MarqueeSpacing } from "./components/ui/marquee";
 export { Reveal, type RevealProps } from "./components/ui/reveal";
 export { AnimatedNumber, type AnimatedNumberProps } from "./components/ui/animated-number";
 export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state";

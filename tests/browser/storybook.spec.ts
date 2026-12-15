@@ -286,6 +286,37 @@ test.describe("Storybook browser gate", () => {
     await expect(page.locator("[data-ui-stagger-item]").first()).toBeVisible();
   });
 
+  test("Marquee no anima con reduced motion y su copia nunca recibe foco (#241)", async ({ page }) => {
+    await page.goto(storyUrl("ui-marquee--con-enlaces"));
+    const region = page.getByRole("region", { name: "Productos con enlace" });
+    await expect(region).toBeVisible();
+    await expect(region.locator("[data-part='content']:not([data-clone])")).toHaveCSS("animation-name", "ui-marquee-scroll");
+
+    // Control visible de pausa (WCAG 2.2.2).
+    await page.getByRole("button", { name: "Pausar cinta" }).click();
+    await expect(region).toHaveAttribute("data-paused", "");
+    await expect(page.getByRole("button", { name: "Reanudar cinta" })).toBeVisible();
+
+    // Tab recorre solo la copia original: nunca aterriza dentro de un clon.
+    const linkCount = await region.locator("[data-part='content']:not([data-clone]) a").count();
+    await region.locator("a").first().focus();
+    for (let i = 0; i < linkCount + 2; i += 1) {
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => Boolean(document.activeElement?.closest("[data-clone]")))).toBe(false);
+    }
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(storyUrl("ui-marquee--con-enlaces"));
+    const reduced = page.getByRole("region", { name: "Productos con enlace" });
+    await expect(reduced).toBeVisible();
+    await expect(reduced.locator("[data-clone]")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /cinta/ })).toHaveCount(0);
+    expect(await reduced.evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
+    expect(
+      await reduced.locator("a").first().evaluate((el) => getComputedStyle(el.closest("div")!).animationName),
+    ).toBe("none");
+  });
+
   test("disables shared motion when reduced motion is preferred", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(storyUrl("primitivas-motion--basico"));
