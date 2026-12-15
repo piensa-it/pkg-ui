@@ -5,7 +5,9 @@ export const interactiveTransition =
 /**
  * Estado deshabilitado compartido. Cubre `disabled` (botones, campos) y
  * `aria-disabled="true"` (enlaces con forma de botón, que no tienen `disabled`;
- * para que tampoco naveguen, quitarles el `href`).
+ * para que tampoco naveguen, quitarles el `href`). `aria-disabled` solo atenúa
+ * (opacidad): un `<button aria-disabled>` sigue recibiendo hover y clic, para
+ * poder explicar el porqué en un Tooltip. Solo los `<a>` pierden el puntero.
  */
 export const disabledStyles =
-  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-disabled:[&:is(a)]:pointer-events-none";

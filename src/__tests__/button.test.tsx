@@ -75,7 +75,21 @@ describe("Button", () => {
       );
       const link = screen.getByText("Enviar");
       expect(link).toHaveClass("aria-disabled:opacity-50");
-      expect(link).toHaveClass("aria-disabled:pointer-events-none");
+      expect(link).toHaveClass("aria-disabled:[&:is(a)]:pointer-events-none");
+    });
+
+    it("un <button aria-disabled> sigue recibiendo punteros (tooltip, explicar)", async () => {
+      const onClick = vi.fn();
+      render(
+        <Button aria-disabled="true" onClick={onClick}>
+          Explicar
+        </Button>,
+      );
+      const button = screen.getByRole("button", { name: "Explicar" });
+      expect(button).toHaveClass("aria-disabled:opacity-50");
+      expect(button.className).not.toMatch(/(^|\s)aria-disabled:pointer-events-none/);
+      await userEvent.click(button);
+      expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it("sin disabled, el enlace conserva href y onClick", async () => {
