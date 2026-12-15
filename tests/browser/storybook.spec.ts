@@ -1379,11 +1379,11 @@ test.describe("Reveal sin JavaScript (#242)", () => {
     });
   });
 
-  test("el estado oculto solo aparece cuando el script marca <html>", async ({ page }) => {
+  test("el estado oculto solo aparece cuando el script arma el elemento", async ({ page }) => {
     await page.setContent(html);
     const bloque = page.locator("#abajo");
     await expect(bloque).toHaveCSS("opacity", "1");
-    await page.evaluate(() => document.documentElement.setAttribute("data-reveal-ready", ""));
+    await page.evaluate(() => document.querySelector("#abajo")!.setAttribute("data-reveal-armed", ""));
     await expect(bloque).toHaveCSS("opacity", "0");
     await page.evaluate(() => document.querySelector("#abajo")!.setAttribute("data-revealed", "true"));
     await expect(bloque).toHaveCSS("opacity", "1");
@@ -1392,7 +1392,7 @@ test.describe("Reveal sin JavaScript (#242)", () => {
   test("con movimiento reducido el contenido aparece sin ocultarse", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setContent(html);
-    await page.evaluate(() => document.documentElement.setAttribute("data-reveal-ready", ""));
+    await page.evaluate(() => document.querySelector("#abajo")!.setAttribute("data-reveal-armed", ""));
     await expect(page.locator("#abajo")).toHaveCSS("opacity", "1");
   });
 });

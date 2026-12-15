@@ -29,7 +29,6 @@ describe("observeReveal", () => {
     vi.unstubAllGlobals();
     instances.length = 0;
     document.body.innerHTML = "";
-    document.documentElement.removeAttribute("data-reveal-ready");
   });
 
   it("usa UN solo observador para todos los elementos", () => {
@@ -39,7 +38,7 @@ describe("observeReveal", () => {
     expect(instances).toHaveLength(1);
     expect(instances[0].observed.size).toBe(20);
     expect(instances[0].options?.rootMargin).toBe("0px 0px -10% 0px");
-    expect(document.documentElement).toHaveAttribute("data-reveal-ready");
+    expect(document.querySelectorAll("[data-reveal-armed]")).toHaveLength(20);
   });
 
   it("marca data-revealed al intersectar y deja de observar (once)", () => {
@@ -74,7 +73,7 @@ describe("observeReveal", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     page("<section data-reveal></section>");
     expect(() => observeReveal()()).not.toThrow();
-    expect(document.documentElement).not.toHaveAttribute("data-reveal-ready");
+    expect(document.querySelector("[data-reveal]")).not.toHaveAttribute("data-reveal-armed");
   });
 
   it("src/reveal.ts y el núcleo no importan React", () => {

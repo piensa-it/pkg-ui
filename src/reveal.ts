@@ -15,7 +15,7 @@
  *
  * Un solo IntersectionObserver para toda la página. Sin JavaScript (o sin
  * IntersectionObserver) todo el contenido queda visible: el estado oculto solo
- * lo activa este script con `data-reveal-ready` en `<html>`. Requiere cargar
+ * lo activa este script con `data-reveal-armed` en cada bloque que observa. Requiere cargar
  * `@piensa-it/ui-library/styles.css`.
  */
 export { observeReveal, REVEAL_ROOT_MARGIN, type RevealOptions } from "./lib/reveal-core";

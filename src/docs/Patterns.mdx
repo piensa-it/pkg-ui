@@ -68,6 +68,6 @@ usa **un solo** IntersectionObserver para toda la página y no importa React:
 
 - Valores de `data-reveal`: vacío (sube), `scale`, `left`, `right`. `--reveal-delay` escalona la entrada.
 - `data-reveal-once="false"` vuelve a ocultar el bloque al salir del viewport.
-- **Sin JavaScript todo se ve**: el estado oculto solo existe bajo `html[data-reveal-ready]`, que pone el propio script. Un buscador o una captura completa ven el contenido.
+- **Sin JavaScript todo se ve**: el estado oculto solo existe en los elementos con `data-reveal-armed`, que el propio script pone a cada bloque que observa; un bloque que nadie observa nunca queda oculto. Un buscador o una captura completa ven el contenido.
 - Con `prefers-reduced-motion: reduce` el contenido aparece sin animación.
 - Requiere `@piensa-it/ui-library/styles.css`. El componente `Reveal` de React usa el mismo núcleo y los mismos atributos.

@@ -24,7 +24,6 @@ describe("Reveal", () => {
     lastCallback = null;
     disconnect.mockClear();
     unobserve.mockClear();
-    document.documentElement.removeAttribute("data-reveal-ready");
   });
 
   // Adaptada (#242): antes verificaba `data-ui-reveal`/`data-ui-motion`, detalles
@@ -57,8 +56,20 @@ describe("Reveal", () => {
   it("sin IntersectionObserver el contenido queda visible", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     render(<Reveal data-testid="bloque">Contenido</Reveal>);
-    // Sin el marcador en <html> el CSS no oculta nada: el contenido se ve.
+    // Sin armarse el CSS no oculta nada: el contenido se ve.
     expect(screen.getByTestId("bloque")).toBeVisible();
-    expect(document.documentElement).not.toHaveAttribute("data-reveal-ready");
+    expect(screen.getByTestId("bloque")).not.toHaveAttribute("data-reveal-armed");
+  });
+});
+
+describe("Reveal junto a bloques estáticos", () => {
+  it("un [data-reveal] que nadie observa no se arma aunque haya un Reveal montado", () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    document.body.insertAdjacentHTML("beforeend", '<section data-reveal id="estatico">x</section>');
+    render(<Reveal data-testid="bloque">Contenido</Reveal>);
+    expect(screen.getByTestId("bloque")).toHaveAttribute("data-reveal-armed");
+    expect(document.getElementById("estatico")).not.toHaveAttribute("data-reveal-armed");
+    document.getElementById("estatico")?.remove();
+    vi.unstubAllGlobals();
   });
 });

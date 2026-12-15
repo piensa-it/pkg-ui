@@ -9,8 +9,9 @@
  * - `data-reveal`            marca el elemento (valores: `up` por defecto, `scale`, `left`, `right`).
  * - `data-reveal-once="false"` lo vuelve a ocultar al salir del viewport.
  * - `data-revealed="true"`   lo pone este núcleo cuando el elemento es visible.
- * - `data-reveal-ready` en `<html>` lo pone este núcleo al arrancar: sin él el
- *   CSS no oculta nada, así que sin JavaScript todo el contenido se ve.
+ * - `data-reveal-armed`     lo pone este núcleo en cada elemento que observa de
+ *   verdad: el CSS solo oculta elementos armados, así que sin JavaScript (o un
+ *   elemento que nadie observa) queda visible.
  */
 
 /** Margen por defecto: la sección aparece cuando ya entró un 10 % por abajo. */
@@ -21,15 +22,10 @@ export interface RevealOptions {
   rootMargin?: string;
 }
 
-/** Marca `<html>` para que el CSS pueda ocultar los `[data-reveal]`. */
-export function markRevealReady(doc: Document = document): void {
-  doc.documentElement.setAttribute("data-reveal-ready", "");
-}
-
 /**
  * Observa elementos concretos con UN solo IntersectionObserver. Devuelve la
  * función que deja de observar. Sin IntersectionObserver no hace nada y los
- * elementos quedan visibles (el CSS solo oculta con `data-reveal-ready`).
+ * elementos quedan visibles (el CSS solo oculta los armados).
  */
 export function observeRevealElements(elements: Iterable<Element>, options: RevealOptions = {}): () => void {
   if (typeof IntersectionObserver === "undefined" || typeof document === "undefined") return () => {};
@@ -49,8 +45,10 @@ export function observeRevealElements(elements: Iterable<Element>, options: Reve
     { rootMargin: options.rootMargin ?? REVEAL_ROOT_MARGIN },
   );
 
-  markRevealReady();
-  for (const el of elements) observer.observe(el);
+  for (const el of elements) {
+    el.setAttribute("data-reveal-armed", "");
+    observer.observe(el);
+  }
   return () => observer.disconnect();
 }
 
