@@ -73,7 +73,7 @@ function useHydrated() {
  * `inert` como atributo: React 19 lo trata como booleano, pero React 18 solo
  * lo pasa tal cual si es una cadena (y `""` en 19 sería `false`).
  */
-const inertProps = (React.version.startsWith("19") ? { inert: true } : { inert: "" }) as Record<string, unknown>;
+const inertProps = (Number.parseInt(React.version, 10) >= 19 ? { inert: true } : { inert: "" }) as Record<string, unknown>;
 
 /**
  * Cinta infinita sobre Ark UI (`Marquee`, headless). Desplaza su contenido sin
@@ -139,9 +139,8 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
     const paused = manualPause || focusInside || (pauseOnHover && hovering);
 
     return (
-      <div className="flex items-center gap-ui-sm">
+      <div ref={ref} className={cn("flex items-center gap-ui-sm", className)}>
         <ArkMarquee.Root
-          ref={ref}
           data-ui-marquee=""
           data-ready={ready ? "" : undefined}
           translations={{ root: label }}
@@ -150,7 +149,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
           spacing={gap}
           autoFill={autoFill}
           paused={paused}
-          className={cn("min-w-0 flex-1", className)}
+          className="min-w-0 flex-1"
           onMouseEnter={(event) => {
             setHovering(true);
             onMouseEnter?.(event);

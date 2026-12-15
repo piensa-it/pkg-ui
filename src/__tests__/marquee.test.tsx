@@ -114,4 +114,13 @@ describe("Marquee", () => {
     expect(region).toHaveClass("overflow-x-auto");
     expect(screen.getAllByRole("link")).toHaveLength(items.length);
   });
+
+  it.each([false, true])("className y ref van al mismo elemento más externo (reducedMotion=%s)", (reduced) => {
+    mockReducedMotion(reduced);
+    const ref = { current: null as HTMLDivElement | null };
+    const { container } = renderMarquee({ className: "mi-clase", ref });
+    const outermost = container.firstElementChild as HTMLElement;
+    expect(outermost).toHaveClass("mi-clase");
+    expect(ref.current).toBe(outermost);
+  });
 });
