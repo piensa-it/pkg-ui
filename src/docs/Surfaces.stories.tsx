@@ -87,7 +87,7 @@ export const Escala: Story = {
 export const Estilos: Story = {
   name: "Estilos visuales",
   render: () => (
-    <div className="grid min-h-screen grid-cols-1 gap-px bg-border md:grid-cols-2 xl:grid-cols-5">
+    <div className="grid min-h-screen grid-cols-1 gap-px bg-border md:grid-cols-2 xl:grid-cols-3">
       {BUNDLED_LOOKS.map((look) => (
         <div key={look.id} data-ui-look={look.id === "classic" ? undefined : look.id} className="flex flex-col bg-ground">
           <div data-sidebar="graphite" className="flex items-center gap-ui-xs bg-sidebar px-ui-sm py-ui-xs text-sidebar-foreground">
