@@ -4,6 +4,7 @@ import dts from "vite-plugin-dts";
 import path from "path";
 import { fileURLToPath } from "url";
 import { readFileSync } from "fs";
+import { parseFontFaces } from "./scripts/font-faces.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
@@ -30,19 +31,17 @@ const isExternalDependency = (id: string) =>
  * `dist/style.css`, aunque el consumidor use su propia tipografía (#38). Este
  * plugin las publica aparte: los `.woff2` como archivos y `dist/fonts.css`
  * apuntando a ellos, para importar a voluntad
- * (`@piensa-it/ui-library/fonts.css`).
+ * (`@piensa-it/ui-library/fonts.css`). La lista se lee de `src/styles/fonts.css`
+ * (única fuente de verdad, #236): no se mantiene a mano.
  */
-const FONT_FACES = [
-  { family: "Geist Variable", weight: "100 900", file: "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" },
-  { family: "Inter Variable", weight: "100 900", file: "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" },
-  { family: "DM Sans Variable", weight: "100 1000", file: "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" },
-];
-
+const FONT_FACES = parseFontFaces(
+  readFileSync(path.resolve(__dirname, "src/styles/fonts.css"), "utf-8"),
+);
 const fontsStylesheet = (): PluginOption => ({
   name: "ui-library-fonts-stylesheet",
   apply: "build",
   generateBundle() {
-    const rules = FONT_FACES.map(({ family, weight, file }) => {
+    const rules = FONT_FACES.map(({ family, weight, file, format }) => {
       const source = path.resolve(__dirname, "node_modules", file);
       const fileName = `fonts/${path.basename(file)}`;
       this.emitFile({ type: "asset", fileName, source: readFileSync(source) });
@@ -52,7 +51,7 @@ const fontsStylesheet = (): PluginOption => ({
         "  font-style: normal;",
         "  font-display: swap;",
         `  font-weight: ${weight};`,
-        `  src: url("./${fileName}") format("woff2-variations");`,
+        `  src: url("./${fileName}") format("${format}");`,
         "}",
       ].join("\n");
     });
