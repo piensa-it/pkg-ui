@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { expect, test, type Page } from "@playwright/test";
 
 const storyUrl = (id: string, globals = "theme:light;palette:indigo;fontFamily:geist") => {
@@ -1354,5 +1357,42 @@ test.describe("Portal del desarrollador (#213)", () => {
     await expect(menu.getByRole("link", { name: "Webhooks" })).toBeHidden();
     await menu.getByText("Documentation menu").click();
     await expect(menu.getByRole("link", { name: "Webhooks" }).first()).toBeVisible();
+  });
+});
+
+test.describe("Reveal sin JavaScript (#242)", () => {
+  // Una story de React no sirve aquí: sin JS no hay React que la pinte. Se
+  // monta HTML estático con el CSS real de la librería (`reveal.css`), que es
+  // justo lo que recibe una web Astro antes (o sin) que corra el script.
+  const css = readFileSync(path.resolve(process.cwd(), "src/styles/reveal.css"), "utf8");
+  const html = `<!doctype html><html><head><style>${css}</style></head>
+    <body><div style="height:3000px"></div><section data-reveal id="abajo">Contenido bajo el pliegue</section></body></html>`;
+
+  test.describe("con JavaScript desactivado", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("todo el contenido es visible: el CSS no oculta nada por sí solo", async ({ page }) => {
+      await page.setContent(html);
+      const bloque = page.locator("#abajo");
+      await expect(bloque).toBeVisible();
+      await expect(bloque).toHaveCSS("opacity", "1");
+    });
+  });
+
+  test("el estado oculto solo aparece cuando el script marca <html>", async ({ page }) => {
+    await page.setContent(html);
+    const bloque = page.locator("#abajo");
+    await expect(bloque).toHaveCSS("opacity", "1");
+    await page.evaluate(() => document.documentElement.setAttribute("data-reveal-ready", ""));
+    await expect(bloque).toHaveCSS("opacity", "0");
+    await page.evaluate(() => document.querySelector("#abajo")!.setAttribute("data-revealed", "true"));
+    await expect(bloque).toHaveCSS("opacity", "1");
+  });
+
+  test("con movimiento reducido el contenido aparece sin ocultarse", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setContent(html);
+    await page.evaluate(() => document.documentElement.setAttribute("data-reveal-ready", ""));
+    await expect(page.locator("#abajo")).toHaveCSS("opacity", "1");
   });
 });

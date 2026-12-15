@@ -3,16 +3,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Reveal } from "@/components/ui/reveal";
 
-type IOCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
+type Entry = { target: Element; isIntersecting: boolean };
 
-let lastCallback: IOCallback | null = null;
+let lastCallback: ((entries: Entry[]) => void) | null = null;
 const disconnect = vi.fn();
+const unobserve = vi.fn();
 
 class MockIntersectionObserver {
-  constructor(callback: IOCallback) {
+  constructor(callback: (entries: Entry[]) => void) {
     lastCallback = callback;
   }
   observe() {}
+  unobserve = unobserve;
   disconnect = disconnect;
 }
 
@@ -21,26 +23,42 @@ describe("Reveal", () => {
     vi.unstubAllGlobals();
     lastCallback = null;
     disconnect.mockClear();
+    unobserve.mockClear();
+    document.documentElement.removeAttribute("data-reveal-ready");
   });
 
-  it("queda pendiente hasta entrar al viewport y entonces anima con `enter`", () => {
+  // Adaptada (#242): antes verificaba `data-ui-reveal`/`data-ui-motion`, detalles
+  // internos; ahora Reveal comparte con el script los atributos `data-reveal`.
+  it("queda pendiente hasta entrar al viewport y entonces se marca revelado", () => {
     vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
     render(<Reveal data-testid="bloque">Contenido</Reveal>);
 
     const el = screen.getByTestId("bloque");
-    expect(el).toHaveAttribute("data-ui-reveal", "pending");
-    expect(el).not.toHaveAttribute("data-ui-motion");
+    expect(el).toHaveAttribute("data-reveal");
+    expect(el).not.toHaveAttribute("data-revealed");
 
-    act(() => lastCallback?.([{ isIntersecting: true }]));
-    expect(el).toHaveAttribute("data-ui-reveal", "visible");
-    expect(el).toHaveAttribute("data-ui-motion", "enter");
+    act(() => lastCallback?.([{ target: el, isIntersecting: true }]));
+    expect(el).toHaveAttribute("data-revealed", "true");
     // once=true por defecto: al revelarse deja de observar.
-    expect(disconnect).toHaveBeenCalled();
+    expect(unobserve).toHaveBeenCalledWith(el);
   });
 
-  it("sin IntersectionObserver muestra el contenido directamente", () => {
+  it("con once=false vuelve a ocultarse al salir", () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    render(<Reveal once={false} data-testid="bloque">Contenido</Reveal>);
+    const el = screen.getByTestId("bloque");
+    act(() => lastCallback?.([{ target: el, isIntersecting: true }]));
+    expect(el).toHaveAttribute("data-revealed", "true");
+    expect(unobserve).not.toHaveBeenCalled();
+    act(() => lastCallback?.([{ target: el, isIntersecting: false }]));
+    expect(el).not.toHaveAttribute("data-revealed");
+  });
+
+  it("sin IntersectionObserver el contenido queda visible", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     render(<Reveal data-testid="bloque">Contenido</Reveal>);
-    expect(screen.getByTestId("bloque")).toHaveAttribute("data-ui-reveal", "visible");
+    // Sin el marcador en <html> el CSS no oculta nada: el contenido se ve.
+    expect(screen.getByTestId("bloque")).toBeVisible();
+    expect(document.documentElement).not.toHaveAttribute("data-reveal-ready");
   });
 });

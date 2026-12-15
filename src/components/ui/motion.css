@@ -124,13 +124,6 @@
   display: none;
 }
 
-/* ── Reveal: oculto hasta entrar al viewport (reveal.tsx) ───────────────── */
-@media (prefers-reduced-motion: no-preference) {
-  [data-ui-reveal="pending"] {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-ui-stagger-item] {
     animation: none !important;

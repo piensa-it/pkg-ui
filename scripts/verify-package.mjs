@@ -61,12 +61,15 @@ const publishedFiles = new Set(packed.files.map((file) => file.path));
 const requiredFiles = [
   "dist/index.d.ts",
   "dist/diagramas.d.ts",
+  "dist/reveal.d.ts",
   "dist/style.css",
   "dist/fonts.css",
   "dist/esm/index.js",
   "dist/cjs/index.cjs",
   "dist/esm/diagramas.js",
   "dist/cjs/diagramas.cjs",
+  "dist/esm/reveal.js",
+  "dist/cjs/reveal.cjs",
   "tailwind-preset.js",
 ];
 const missingFiles = requiredFiles.filter((file) => !publishedFiles.has(file));
@@ -90,8 +93,8 @@ if (missingFiles.length > 0) {
 // archivo de tipos empaquetado. Desde #212 se publica además
 // `tailwind-preset.d.ts`, escrito a mano en la raíz (no lo genera api-extractor:
 // tipa el preset `.js` para que un consumidor con TS estricto no falle con
-// TS7016). Se esperan exactamente esos tres.
-const expectedDtsFiles = ["dist/diagramas.d.ts", "dist/index.d.ts", "tailwind-preset.d.ts"];
+// TS7016). Desde #242, `/reveal` (sin React) suma el suyo. Se esperan exactamente esos cuatro.
+const expectedDtsFiles = ["dist/diagramas.d.ts", "dist/index.d.ts", "dist/reveal.d.ts", "tailwind-preset.d.ts"];
 const publishedDtsFiles = [...publishedFiles].filter((file) => file.endsWith(".d.ts")).sort();
 if (publishedDtsFiles.join() !== expectedDtsFiles.join()) {
   throw new Error(
@@ -221,6 +224,11 @@ function externalPackagesReachedFrom(entry) {
     }
   }
   return packages;
+}
+// `/reveal` (#242) es para webs estáticas: no puede alcanzar React.
+const revealPackages = externalPackagesReachedFrom("dist/esm/reveal.js");
+if ([...revealPackages].some((id) => id === "react" || id.startsWith("react/") || id === "react-dom")) {
+  throw new Error("/reveal alcanza React: debe ser un script sin React.");
 }
 const optionalDiagramDependencies = ["@xyflow/react", "elkjs"];
 const reaches = (packages, dependency) => [...packages].some((id) => id === dependency || id.startsWith(`${dependency}/`));

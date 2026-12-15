@@ -49,3 +49,25 @@ error: permite limpiar o ajustar filtros.
 - Mantén el mismo verbo en botón, confirmación y resultado.
 - Evita “Aceptar” cuando pueda nombrarse el resultado real.
 - Un mensaje de error no se disculpa; explica el problema y cómo resolverlo.
+
+## Revelado al hacer scroll sin React
+
+En una web estática (Astro) no hace falta hidratar un `Reveal` por bloque. Marca
+las secciones con `data-reveal` y llama una vez al script de la librería, que
+usa **un solo** IntersectionObserver para toda la página y no importa React:
+
+```astro
+<section data-reveal>…</section>
+<section data-reveal="left" style="--reveal-delay: 90ms">…</section>
+
+<script>
+  import { observeReveal } from "@piensa-it/ui-library/reveal";
+  observeReveal();
+</script>
+```
+
+- Valores de `data-reveal`: vacío (sube), `scale`, `left`, `right`. `--reveal-delay` escalona la entrada.
+- `data-reveal-once="false"` vuelve a ocultar el bloque al salir del viewport.
+- **Sin JavaScript todo se ve**: el estado oculto solo existe bajo `html[data-reveal-ready]`, que pone el propio script. Un buscador o una captura completa ven el contenido.
+- Con `prefers-reduced-motion: reduce` el contenido aparece sin animación.
+- Requiere `@piensa-it/ui-library/styles.css`. El componente `Reveal` de React usa el mismo núcleo y los mismos atributos.

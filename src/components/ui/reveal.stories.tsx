@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Revela su contenido con el preset `enter` al entrar al viewport — para secciones bajas de páginas largas. Sin IntersectionObserver o con `prefers-reduced-motion`, el contenido simplemente se muestra.",
+          "Revela su contenido con el preset `enter` al entrar al viewport — para secciones bajas de páginas largas. Sin IntersectionObserver o con `prefers-reduced-motion`, el contenido simplemente se muestra. Para webs estáticas sin React existe `@piensa-it/ui-library/reveal` (`observeReveal()` sobre elementos `data-reveal`), que comparte núcleo y atributos: ver Patrones de producto.",
       },
     },
   },

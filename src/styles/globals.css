@@ -1,5 +1,6 @@
 @import "./palettes.css";
 @import "./looks.css";
+@import "./reveal.css";
 
 /* Tailwind 4: una sola importación en vez de las tres directivas. El preset
    sigue siendo el mismo archivo JS —v4 lo carga con `@config`— así que las

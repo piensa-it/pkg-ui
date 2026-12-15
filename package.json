@@ -45,6 +45,11 @@
       "import": "./dist/esm/diagramas.js",
       "require": "./dist/cjs/diagramas.cjs"
     },
+    "./reveal": {
+      "types": "./dist/reveal.d.ts",
+      "import": "./dist/esm/reveal.js",
+      "require": "./dist/cjs/reveal.cjs"
+    },
     "./styles.css": "./dist/style.css",
     "./fonts.css": "./dist/fonts.css",
     "./tailwind-preset": {

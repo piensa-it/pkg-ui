@@ -86,12 +86,13 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     lib: {
-      // Dos entradas: el índice y `/diagramas` (#205), que es la única que
-      // importa React Flow y ELK. Con `preserveModules` comparten los módulos
+      // Tres entradas: el índice, `/diagramas` (#205), que es la única que
+      // importa React Flow y ELK, y `/reveal` (#242), sin React. Con `preserveModules` comparten los módulos
       // comunes (Button, Icon…) sin duplicarlos.
       entry: {
         index: path.resolve(__dirname, "src/index.ts"),
         diagramas: path.resolve(__dirname, "src/diagramas.ts"),
+        reveal: path.resolve(__dirname, "src/reveal.ts"),
       },
       name: "PiensaItUiLibrary",
       formats: ["es", "cjs"],
