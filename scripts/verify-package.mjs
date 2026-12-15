@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
+import { parseFontFaces } from "./font-faces.mjs";
 
 const rootUrl = new URL("../", import.meta.url);
 const rootPath = fileURLToPath(rootUrl);
@@ -146,7 +147,11 @@ if (styleCss.includes("data:font") || styleCss.includes(";base64,")) {
   throw new Error("dist/style.css no debe incrustar fuentes en base64.");
 }
 const fontsCss = readFileSync(new URL("dist/fonts.css", rootUrl), "utf8");
-const expectedFaces = ["Geist Variable", "Inter Variable", "DM Sans Variable"];
+// La lista sale de `src/styles/fonts.css`, la misma fuente de verdad que usa el
+// build (#236): una lista escrita a mano aquí ya se desfasó una vez.
+const expectedFaces = parseFontFaces(readFileSync(new URL("src/styles/fonts.css", rootUrl), "utf8")).map(
+  (face) => face.family,
+);
 const missingFaces = expectedFaces.filter((family) => !fontsCss.includes(family));
 if (missingFaces.length > 0) {
   throw new Error(`dist/fonts.css no declara: ${missingFaces.join(", ")}`);
