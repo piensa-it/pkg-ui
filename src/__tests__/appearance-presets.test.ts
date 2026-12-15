@@ -13,8 +13,9 @@ describe("FONT_PRESETS", () => {
 });
 
 describe("BUNDLED_LOOKS", () => {
-  it("trae los cinco estilos visuales de fábrica, incluido classic (el de fábrica)", () => {
-    expect(BUNDLED_LOOKS).toHaveLength(5);
+  it("trae los seis estilos visuales de fábrica, incluido classic (el de fábrica)", () => {
+    expect(BUNDLED_LOOKS).toHaveLength(6);
+    expect(BUNDLED_LOOKS.map((look) => look.id)).toContain("poster-paper");
     expect(BUNDLED_LOOKS.map((look) => look.id)).toContain("classic");
     for (const look of BUNDLED_LOOKS) {
       expect(look.id).toBeTruthy();

@@ -198,3 +198,50 @@
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
 }
+
+/* ── poster-paper ───────────────────────────────────────────────────────────
+   `poster` con los neutros de la web: papel crema en claro y tinta en oscuro
+   (#240). Misma forma, trazo, sombra y titulares que `poster`; solo cambia el
+   fondo. Es un estilo y no una paleta porque los neutros son del estilo. */
+[data-ui-look="poster-paper"] {
+  --ground: 40 33% 93%;
+  --surface: 40 30% 95.5%;
+  --surface-hover: 40 26% 92%;
+  --surface-border: 240 6% 5%;
+  --raised: 40 40% 98%;
+  --raised-border: 240 6% 5%;
+  --border: 40 10% 82%;
+  --input: 240 6% 5%;
+  --muted: 40 22% 87%;
+  --secondary: 40 22% 87%;
+  --accent: 40 18% 83%;
+  --radius: 0.125rem;
+  --shadow-sm: 3px 3px 0 hsl(var(--foreground));
+  --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  --shadow-bar: none;
+  --stroke: 2px;
+  --shadow-control: 4px 4px 0 hsl(var(--foreground));
+  --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
+  --press-offset: 2px;
+  --heading-case: uppercase;
+  --heading-tracking: 0.02em;
+}
+
+:is(.dark [data-ui-look="poster-paper"], .dark[data-ui-look="poster-paper"], [data-ui-look="poster-paper"] .dark) {
+  --ground: 240 6% 5%;
+  --surface: 240 5% 9%;
+  --surface-hover: 240 5% 13%;
+  --surface-border: 40 10% 85%;
+  --raised: 240 5% 12%;
+  --raised-border: 40 10% 85%;
+  --border: 240 5% 22%;
+  --input: 40 10% 85%;
+  --muted: 240 5% 14%;
+  --secondary: 240 5% 15%;
+  --accent: 240 5% 19%;
+  --shadow-sm: 3px 3px 0 hsl(var(--foreground));
+  --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  --shadow-bar: none;
+  --shadow-control: 4px 4px 0 hsl(var(--foreground));
+  --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
+}

@@ -165,6 +165,7 @@ const palettes = [
   { value: "amber", label: "Ámbar" },
   { value: "cyan", label: "Cian" },
   { value: "sun", label: "Sol" },
+  { value: "stage", label: "Escenario" },
 ];
 
 const fontFamilies = [

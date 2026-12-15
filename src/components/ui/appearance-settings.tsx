@@ -17,7 +17,7 @@ export interface AppearanceValue {
   font: string;
   density: UiDensity;
   /**
-   * `classic`, `soft`, `deep`, `flat` o `poster` (`data-ui-look`). Opcional: un panel
+   * `classic`, `soft`, `deep`, `flat`, `poster` o `poster-paper` (`data-ui-look`). Opcional: un panel
    * que no ofrece la sección `look` no tiene por qué saber de estilos.
    */
   look?: string;
@@ -50,6 +50,7 @@ export interface AppearanceLabels {
   deep?: string;
   flat?: string;
   poster?: string;
+  "poster-paper"?: string;
 }
 
 export interface AppearanceSettingsProps {
@@ -89,6 +90,7 @@ const DEFAULT_LABELS: Required<AppearanceLabels> = {
   deep: "Profundo",
   flat: "Plano",
   poster: "Afiche",
+  "poster-paper": "Afiche en papel",
 };
 
 const ALL_SECTIONS: AppearanceSection[] = ["theme", "palette", "font", "density"];
@@ -188,7 +190,7 @@ export const AppearanceSettings = React.forwardRef<HTMLDivElement, AppearanceSet
             {BUNDLED_LOOKS.map((look) => (
               <Option
                 key={look.id}
-                label={text[look.id as "classic" | "soft" | "deep" | "flat" | "poster"] ?? look.label}
+                label={text[look.id as "classic" | "soft" | "deep" | "flat" | "poster" | "poster-paper"] ?? look.label}
                 selected={(value.look ?? "classic") === look.id}
                 onSelect={() => set("look", look.id)}
               >
