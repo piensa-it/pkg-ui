@@ -133,7 +133,17 @@ test.describe("Storybook browser gate", () => {
 
       const header = page.locator("header");
       await expect(header).toBeVisible();
-      await expect.poll(() => header.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+      // Sin sombra visible: `--shadow-bar` vale `0 0 #0000` (transparente, para
+      // que el box-shadow compuesto de Tailwind siga siendo válido y los anillos
+      // de foco funcionen), así que se acepta `none` o solo sombras transparentes.
+      await expect
+        .poll(() =>
+          header.evaluate((el) => {
+            const shadow = getComputedStyle(el).boxShadow;
+            return shadow === "none" || shadow.split(/,(?![^(]*\))/).every((s) => s.includes("rgba(0, 0, 0, 0)"));
+          }),
+        )
+        .toBe(true);
       await expect(header).toHaveScreenshot(`public-header-poster-scroll-${theme}.png`, {
         animations: "disabled",
         maxDiffPixels: MAX_DIFF_PIXELS,
