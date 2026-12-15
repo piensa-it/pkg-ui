@@ -75,6 +75,7 @@ export { SearchSelect, type SearchSelectProps, type SearchSelectOption } from ".
 export { Checkbox, type CheckboxProps } from "./components/ui/checkbox";
 export { RadioGroup, RadioGroupItem, type RadioGroupProps, type RadioGroupItemProps } from "./components/ui/radio-group";
 export { Switch, type SwitchProps } from "./components/ui/switch";
+export { Rating, type RatingProps } from "./components/ui/rating";
 export { Slider, type SliderProps } from "./components/ui/slider";
 export { NumberInput, type NumberInputProps } from "./components/ui/number-input";
 export { SearchInput, type SearchInputProps } from "./components/ui/search-input";
