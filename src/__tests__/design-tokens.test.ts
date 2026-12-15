@@ -160,7 +160,7 @@ describe("estilos visuales (data-ui-look)", () => {
     "--ground", "--surface", "--surface-hover", "--surface-border",
     "--raised", "--raised-border", "--border", "--input",
     "--muted", "--secondary", "--accent",
-    "--radius", "--shadow-sm", "--shadow-raised",
+    "--radius", "--shadow-sm", "--shadow-raised", "--shadow-bar",
     "--stroke", "--shadow-control", "--shadow-control-active", "--press-offset",
     "--heading-case", "--heading-tracking",
     "--sidebar-active", "--sidebar-active-foreground", "--sidebar-active-bar",
@@ -244,6 +244,27 @@ describe("tokens de trazo y pulsación (estilo poster)", () => {
     expect(css).toMatch(
       /\.font-heading\s*\{\s*text-transform:\s*var\(--heading-case\);\s*letter-spacing:\s*var\(--heading-tracking\);/,
     );
+  });
+});
+
+describe("elevación de barra (--shadow-bar, #237)", () => {
+  const header = readFileSync(
+    path.resolve(__dirname, "../components/marketing/public-header.tsx"),
+    "utf-8",
+  );
+
+  it("no se declara en :root: se resolvería en la raíz y poster no podría apagarla", () => {
+    expect(light["--shadow-bar"]).toBeUndefined();
+  });
+
+  it("poster la apaga en claro y en oscuro", () => {
+    expect(lookTokens("poster", "light")["--shadow-bar"]).toBe("none");
+    expect(lookTokens("poster", "dark")["--shadow-bar"]).toBe("none");
+  });
+
+  it("el encabezado cae a --shadow-sm y usa el trazo del estilo", () => {
+    expect(header).toContain("shadow-[var(--shadow-bar,var(--shadow-sm))]");
+    expect(header).toContain("border-b-(length:--stroke)");
   });
 });
 

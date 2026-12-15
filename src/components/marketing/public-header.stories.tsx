@@ -55,6 +55,28 @@ export const Default: Story = {
   ),
 };
 
+/**
+ * Página alta con el encabezado `sticky` ya desplazado: sirve para ver el
+ * estado «con scroll» (borde y elevación de barra). En `poster` la barra no
+ * lleva sombra dura (`--shadow-bar: none`), solo su borde inferior (#237).
+ */
+export const ConScroll: Story = {
+  name: "Con scroll (elevación de barra)",
+  args: { position: "sticky" },
+  render: (args) => (
+    <div className="min-h-[200vh] bg-muted/50">
+      <PublicHeader {...args} />
+      <div className="mx-auto max-w-7xl px-6 py-10">
+        <p className="text-sm text-muted-foreground">Contenido de la página</p>
+      </div>
+    </div>
+  ),
+  play: async () => {
+    window.scrollTo(0, 120);
+    window.dispatchEvent(new Event("scroll"));
+  },
+};
+
 export const ConBadgeYCrossLink: Story = {
   name: "Con badge y cross-link (ej. Personas/Empresas)",
   args: {

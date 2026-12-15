@@ -119,6 +119,25 @@ test.describe("Storybook browser gate", () => {
     }
   });
 
+  for (const theme of ["light", "dark"] as const) {
+    test(`PublicHeader con scroll en poster (${theme}): solo borde, sin sombra dura (#237)`, async ({ page }) => {
+      await page.goto(storyUrl("marketing-publicheader--con-scroll", `theme:${theme};palette:indigo;fontFamily:geist;look:poster`));
+      await stabilize(page);
+      await page.evaluate(() => {
+        window.scrollTo(0, 120);
+        window.dispatchEvent(new Event("scroll"));
+      });
+
+      const header = page.locator("header");
+      await expect(header).toBeVisible();
+      await expect.poll(() => header.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+      await expect(header).toHaveScreenshot(`public-header-poster-scroll-${theme}.png`, {
+        animations: "disabled",
+        maxDiffPixels: MAX_DIFF_PIXELS,
+      });
+    });
+  }
+
   test("PublicHeader nunca recorta ni desborda la marca entre 320 y 1920 px (#217)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 800 });
     await page.goto(storyUrl("marketing-publicheader--core-link-espanol"));

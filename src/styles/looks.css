@@ -15,7 +15,8 @@
  *             --raised, --raised-border, --border, --input, --muted,
  *             --secondary, --accent
  *   forma     --radius
- *   sombra    --shadow-sm, --shadow-raised
+ *   sombra    --shadow-sm, --shadow-raised, --shadow-bar (elevación de barras
+ *             fijas al hacer scroll; sin declarar en :root, cae a --shadow-sm)
  *   trazo y   --stroke, --shadow-control, --shadow-control-active,
  *   pulsación --press-offset, --heading-case, --heading-tracking
  *   menú      --sidebar-active, --sidebar-active-foreground, --sidebar-active-bar
@@ -165,6 +166,8 @@
   --radius: 0.125rem;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  /* Una barra no lleva sombra dura: solo su borde inferior con el trazo. */
+  --shadow-bar: none;
   --stroke: 2px;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
@@ -191,6 +194,7 @@
   --accent: 0 0% 20%;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
+  --shadow-bar: none;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
 }
