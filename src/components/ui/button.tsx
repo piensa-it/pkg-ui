@@ -47,7 +47,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(buttonVariants({ variant, size, className }))}
           ref={ref}
           {...props}
-          disabled={isAnchor ? undefined : true}
+          {...(isAnchor ? null : { disabled: true })}
           aria-disabled="true"
           tabIndex={-1}
         >
