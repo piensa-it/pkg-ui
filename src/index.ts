@@ -290,6 +290,7 @@ export {
   type ContactFormLabels,
   type ContactFieldName,
 } from "./components/marketing/contact-form";
+export { TestimonialCard, type TestimonialCardProps, type TestimonialAuthor, type TestimonialProduct } from "./components/marketing/testimonial-card";
 export { ProductCatalog, type ProductCatalogProps, type CatalogProduct } from "./components/marketing/product-catalog";
 export {
   PricingPlans,
