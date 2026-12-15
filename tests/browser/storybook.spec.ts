@@ -317,6 +317,59 @@ test.describe("Storybook browser gate", () => {
     ).toBe("none");
   });
 
+  test("Carousel navega con teclado, se pausa con su botón y la rueda vertical no lo detiene (#243)", async ({ page }) => {
+    await page.goto(storyUrl("ui-carousel--con-autoplay"));
+    const region = page.getByRole("region", { name: "Testimonios automáticos" });
+    await expect(region).toBeVisible();
+    const current = region.locator("[data-part='indicator'][data-current]");
+    await expect(current).toHaveAttribute("data-index", "0");
+
+    // Botón visible de pausa (WCAG 2.2.2): pausa y reanuda.
+    const pause = region.getByRole("button", { name: "Pausar avance automático" });
+    await expect(pause).toBeVisible();
+    await pause.click();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(3500);
+    await expect(current).toHaveAttribute("data-index", "0");
+    await region.getByRole("button", { name: "Reanudar avance automático" }).click();
+    await page.mouse.move(0, 0);
+
+    // La rueda vertical sobre las tarjetas no lo detiene: sigue avanzando solo.
+    await region.locator("[data-part='item-group']").hover();
+    await page.mouse.wheel(0, 120);
+    await page.mouse.move(0, 0);
+    await expect(current).not.toHaveAttribute("data-index", "0", { timeout: 8000 });
+
+    // Teclado: con el foco en la pista, las flechas navegan y detienen el avance.
+    await region.locator("[data-part='item-group']").focus();
+    await page.keyboard.press("ArrowRight");
+    const after = await current.getAttribute("data-index");
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(3500);
+    await expect(region.getByRole("button", { name: "Reanudar avance automático" })).toBeVisible();
+    await page.keyboard.press("Home");
+    await expect(current).toHaveAttribute("data-index", "0");
+    expect(after).not.toBeNull();
+  });
+
+  test("Carousel con todo a la vista no muestra controles y con reduced motion no avanza (#243)", async ({ page }) => {
+    await page.goto(storyUrl("ui-carousel--todo-cabe"));
+    const region = page.getByRole("region", { name: "Pocos testimonios" });
+    await expect(region).toBeVisible();
+    await expect(region.getByRole("button")).toHaveCount(0);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(storyUrl("ui-carousel--con-autoplay"));
+    const reduced = page.getByRole("region", { name: "Testimonios automáticos" });
+    await expect(reduced).toBeVisible();
+    await expect(reduced.getByRole("button", { name: /avance automático/ })).toHaveCount(0);
+    const current = reduced.locator("[data-part='indicator'][data-current]");
+    await page.waitForTimeout(3600);
+    await expect(current).toHaveAttribute("data-index", "0");
+    await reduced.getByRole("button", { name: "Siguiente" }).click();
+    await expect(current).toHaveAttribute("data-index", "1");
+  });
+
   test("disables shared motion when reduced motion is preferred", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(storyUrl("primitivas-motion--basico"));

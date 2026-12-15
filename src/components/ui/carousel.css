@@ -1,0 +1,26 @@
+/* Carrusel (carousel.tsx). Ark UI fija --slides-per-page en línea en la raíz;
+   para hacerlo responsive sin JavaScript (y que el HTML de servidor ya salga
+   con el ancho correcto) lo sobrescribimos desde la hoja con !important, que
+   gana a un estilo en línea normal. Los valores llegan en --carousel-spp-*. */
+
+[data-ui-carousel] {
+  --slides-per-page: var(--carousel-spp, 1) !important;
+}
+
+@media (min-width: 40rem) {
+  [data-ui-carousel] {
+    --slides-per-page: var(--carousel-spp-sm, var(--carousel-spp, 1)) !important;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-ui-carousel] {
+    --slides-per-page: var(--carousel-spp-md, var(--carousel-spp-sm, var(--carousel-spp, 1))) !important;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-ui-carousel] {
+    --slides-per-page: var(--carousel-spp-lg, var(--carousel-spp-md, var(--carousel-spp-sm, var(--carousel-spp, 1)))) !important;
+  }
+}

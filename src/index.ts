@@ -44,6 +44,7 @@ export {
 } from "./components/ui/skeleton";
 export { Stagger, type StaggerProps } from "./components/ui/stagger";
 export { Marquee, type MarqueeProps, type MarqueeSpacing } from "./components/ui/marquee";
+export { Carousel, type CarouselProps, type CarouselLabels, type CarouselSlidesPerPage } from "./components/ui/carousel";
 export { Reveal, type RevealProps } from "./components/ui/reveal";
 export { AnimatedNumber, type AnimatedNumberProps } from "./components/ui/animated-number";
 export { EmptyState, type EmptyStateProps } from "./components/ui/empty-state";
