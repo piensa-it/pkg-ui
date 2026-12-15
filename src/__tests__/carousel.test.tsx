@@ -266,6 +266,28 @@ describe("Carousel", () => {
       expect(isCurrent(1)).toBe(true);
     });
 
+    it("los manejadores del consumidor se suman a los internos", async () => {
+      const onKeyDown = vi.fn();
+      const onFocus = vi.fn();
+      const onBlur = vi.fn();
+      await renderCarousel({ autoplay: true, onKeyDown, onFocus, onBlur });
+      setOnScreen(true);
+
+      await act(async () => void group().focus());
+      expect(onFocus).toHaveBeenCalled();
+      await tick(14000);
+      expect(isCurrent(1)).toBe(true); // el foco interno sigue pausando
+      await act(async () => void group().blur());
+      expect(onBlur).toHaveBeenCalled();
+
+      fireEvent.keyDown(group(), { key: "ArrowRight" });
+      expect(onKeyDown).toHaveBeenCalled();
+      await tick();
+      await tick(30000);
+      expect(isCurrent(2)).toBe(false);
+      expect(screen.getByRole("button", { name: "Reanudar avance automático" })).toBeInTheDocument();
+    });
+
     it("la rueda vertical NO lo detiene; la horizontal sí", async () => {
       await renderCarousel({ autoplay: true });
       setOnScreen(true);

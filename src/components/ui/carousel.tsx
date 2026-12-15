@@ -152,7 +152,7 @@ function slidesPerPageStyle(value: CarouselSlidesPerPage): React.CSSProperties {
  *   les da nombre.
  */
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
-  ({ children, label, slidesPerPage = 1, autoplay = false, loop, labels, className, style, ...props }, ref) => {
+  ({ children, label, slidesPerPage = 1, autoplay = false, loop, labels, className, style, onFocus, onBlur, onKeyDown, ...props }, ref) => {
     const text: CarouselLabels = { ...defaultCarouselLabels, ...labels };
     const slides = React.Children.toArray(children);
     const slideCount = slides.length;
@@ -246,12 +246,15 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
         onFocus={(event) => {
           const onPauseButton = (event.target as HTMLElement).closest("[data-ui-carousel-autoplay]");
           setFocusInside(!onPauseButton);
+          onFocus?.(event);
         }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInside(false);
+          onBlur?.(event);
         }}
         onKeyDown={(event) => {
           if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) stop();
+          onKeyDown?.(event);
         }}
         {...props}
       >
