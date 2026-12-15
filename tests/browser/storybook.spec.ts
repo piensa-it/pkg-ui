@@ -138,6 +138,24 @@ test.describe("Storybook browser gate", () => {
     });
   }
 
+  for (const [id, name] of [
+    ["marketing-languageswitcher--segmentado", "language-switcher"],
+    ["ui-themetoggle--iconos", "theme-toggle"],
+  ] as const) {
+    test(`${name} segmentado lleva el trazo de poster (#238)`, async ({ page }) => {
+      await page.goto(storyUrl(id, "theme:light;palette:indigo;fontFamily:geist;look:poster"));
+      await stabilize(page);
+
+      const control = page.locator("#storybook-root").locator("nav, [role=group]").first();
+      await expect(control).toBeVisible();
+      await expect(control).toHaveCSS("border-top-width", "2px");
+      await expect(control).toHaveScreenshot(`${name}-poster.png`, {
+        animations: "disabled",
+        maxDiffPixels: MAX_DIFF_PIXELS,
+      });
+    });
+  }
+
   test("PublicHeader nunca recorta ni desborda la marca entre 320 y 1920 px (#217)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 800 });
     await page.goto(storyUrl("marketing-publicheader--core-link-espanol"));

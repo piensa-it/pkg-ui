@@ -95,7 +95,7 @@ const LanguageSwitcher = React.forwardRef<HTMLElement, LanguageSwitcherProps>(
       <nav
         ref={ref}
         aria-label={label}
-        className={cn("inline-flex items-center gap-0.5 rounded-lg border border-border bg-surface p-0.5", className)}
+        className={cn("inline-flex items-center gap-0.5 rounded-lg border-(length:--stroke) border-surface-border bg-surface p-0.5", className)}
         {...props}
       >
         {languages.map((language) =>
