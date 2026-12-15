@@ -12,18 +12,21 @@ export interface ButtonProps
    * Renderiza el hijo directamente (ej. un <Link> o un `<a>`) en vez de un
    * <button>.
    *
-   * Con `disabled`, el hijo queda realmente inerte (2.0.0, #239): `disabled` no
-   * existe en un `<a>`, así que el botón le pone `aria-disabled="true"`,
-   * `tabIndex={-1}`, le quita el `href` y veta su `onClick` con
-   * `preventDefault()`. Antes el enlace seguía navegando.
+   * Con `disabled`, el hijo queda realmente inerte (2.0.0, #239): le pone
+   * `aria-disabled="true"`, `tabIndex={-1}` y veta su `onClick` con
+   * `preventDefault()`. Antes el enlace seguía navegando. Según el hijo:
+   * un `<a>` nativo pierde el `href` (`disabled` no existe en `<a>`); cualquier
+   * otro hijo (Link de Next o de React Router, `<button>`, componente propio)
+   * conserva sus props y recibe `disabled` (un `<button>` queda deshabilitado
+   * de verdad).
    *
    * Sin React (Astro, HTML estático) el patrón es el mismo a mano:
    * `<a class={buttonVariants()} aria-disabled="true">` **sin `href`**. El
    * aspecto (opacidad, sin puntero) viene de `aria-disabled:` en la receta;
    * quitar el `href` es lo que impide navegar con Tab + Enter.
    *
-   * Con un `<Link to>` de router, `to` no se puede quitar: el `preventDefault()`
-   * evita la navegación, pero el `href` que el router calcula se conserva.
+   * Con un `<Link to>` de router, `to` no se toca: el `preventDefault()` evita
+   * la navegación, pero el `href` que el router calcula se conserva.
    */
   asChild?: boolean;
 }
@@ -31,10 +34,12 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, disabled, children, onClick, ...props }, ref) => {
     if (asChild && disabled && React.isValidElement<Record<string, unknown>>(children)) {
-      // Slot da prioridad a las props del hijo, así que `href` y su `onClick`
-      // hay que quitarlos clonándolo; `disabled` no se reenvía (no existe en `<a>`).
+      // Slot da prioridad a las props del hijo, así que su `onClick` (y el `href`
+      // de un `<a>` nativo) hay que quitarlos clonándolo. Cualquier otro hijo
+      // (Link de router, componente propio) conserva sus props: puede exigir `href`.
+      const isAnchor = children.type === "a";
       const inert = React.cloneElement(children, {
-        href: undefined,
+        ...(isAnchor ? { href: undefined } : null),
         onClick: (event: React.MouseEvent) => event.preventDefault(),
       });
       return (
@@ -42,6 +47,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(buttonVariants({ variant, size, className }))}
           ref={ref}
           {...props}
+          disabled={isAnchor ? undefined : true}
           aria-disabled="true"
           tabIndex={-1}
         >

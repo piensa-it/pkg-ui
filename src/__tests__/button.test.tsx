@@ -1,3 +1,4 @@
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -37,6 +38,42 @@ describe("Button", () => {
       expect(link).not.toHaveAttribute("href");
       expect(link).toHaveAttribute("tabindex", "-1");
       expect(link).not.toHaveAttribute("disabled");
+    });
+
+    it("un hijo que no es <a> conserva su href (Link de router que lo exige)", () => {
+      const received: Array<string | undefined> = [];
+      const FakeLink = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>(
+        ({ href, ...rest }, ref) => {
+          received.push(href);
+          return <a ref={ref} href={href} {...rest} />;
+        },
+      );
+      render(
+        <Button asChild disabled>
+          <FakeLink href="/destino">Ir</FakeLink>
+        </Button>,
+      );
+      const link = screen.getByText("Ir");
+      expect(received.every((href) => href === "/destino")).toBe(true);
+      expect(link).toHaveAttribute("aria-disabled", "true");
+      expect(link).toHaveAttribute("tabindex", "-1");
+      fireEvent.click(link);
+    });
+
+    it("un hijo <button> queda deshabilitado de verdad", () => {
+      const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+      render(
+        <form onSubmit={onSubmit}>
+          <Button asChild disabled>
+            <button type="submit">Enviar</button>
+          </Button>
+        </form>,
+      );
+      const button = screen.getByRole("button", { name: "Enviar" });
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute("aria-disabled", "true");
+      fireEvent.click(button);
+      expect(onSubmit).not.toHaveBeenCalled();
     });
 
     it("el clic no navega ni llama al onClick del hijo", async () => {
