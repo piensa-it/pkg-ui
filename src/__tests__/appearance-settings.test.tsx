@@ -119,3 +119,10 @@ describe("AppearanceSettings · controlado", () => {
     expect(within(grupo("Theme")).getByRole("radio", { name: /Dark/ })).toBeInTheDocument();
   });
 });
+
+describe("muestra de paleta con realce (#240)", () => {
+  it("cada paleta incluida enseña su color de realce, para distinguir Rubí de Escenario", () => {
+    render(<AppearanceSettings value={{ theme: "light", palette: "indigo", font: "geist", density: "default" }} onChange={() => {}} />);
+    expect(screen.getAllByTestId("palette-highlight").length).toBeGreaterThanOrEqual(9);
+  });
+});

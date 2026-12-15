@@ -156,6 +156,9 @@ export const AppearanceSettings = React.forwardRef<HTMLDivElement, AppearanceSet
                 >
                   <span className="size-6 rounded-full bg-primary" />
                   <span className="h-2 flex-1 rounded-full bg-primary/40" />
+                  {/* El realce (`--highlight`) distingue paletas de primario parecido,
+                      como Rubí y Escenario. Una paleta propia no lo define: se omite. */}
+                  {p.custom ? null : <span data-testid="palette-highlight" className="size-3 rounded-full bg-highlight" />}
                 </span>
               </Option>
             ))}
