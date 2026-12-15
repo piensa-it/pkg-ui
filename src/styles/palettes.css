@@ -2,6 +2,8 @@
  * Paletas white-label. Se aplican con `data-ui-palette` en cualquier ancestro
  * del árbol de la aplicación. Solo modifican tokens de identidad; los estados
  * universales (destructive, success, warning) conservan su significado.
+ * `--highlight` es el realce de marca (ámbar en `stage`), distinto de `--accent`,
+ * que sigue siendo el gris neutro de hover y NO lo toca ninguna paleta (#240).
  */
 [data-ui-palette="indigo"] {
   --primary: 243 75% 59%;
@@ -11,6 +13,8 @@
   --subtle-hover: 243 65% 92%;
   --subtle-foreground: 243 55% 34%;
   --chart-1: 243 75% 59%;
+  --highlight: 45 93% 56%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 [data-ui-palette="ocean"] {
@@ -22,6 +26,8 @@
   --subtle-hover: 202 72% 90%;
   --subtle-foreground: 205 72% 28%;
   --chart-1: 205 88% 41%;
+  --highlight: 38 92% 56%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 [data-ui-palette="violet"] {
@@ -32,6 +38,8 @@
   --subtle-hover: 270 55% 91%;
   --subtle-foreground: 270 55% 34%;
   --chart-1: 270 70% 54%;
+  --highlight: 48 96% 56%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 [data-ui-palette="emerald"] {
@@ -43,6 +51,8 @@
   --subtle-hover: 156 50% 88%;
   --subtle-foreground: 158 66% 24%;
   --chart-1: 158 72% 30%;
+  --highlight: 48 94% 54%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 [data-ui-palette="ruby"] {
@@ -53,6 +63,8 @@
   --subtle-hover: 350 52% 91%;
   --subtle-foreground: 350 62% 32%;
   --chart-1: 350 75% 45%;
+  --highlight: 44 95% 55%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 [data-ui-palette="amber"] {
@@ -64,6 +76,8 @@
   --subtle-hover: 35 82% 87%;
   --subtle-foreground: 28 78% 26%;
   --chart-1: 30 90% 37%;
+  --highlight: 350 80% 62%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 /* Cian: el teal radiante de la plantilla 2 (#117). */
@@ -75,6 +89,8 @@
   --subtle-hover: 185 55% 88%;
   --subtle-foreground: 185 85% 20%;
   --chart-1: 185 90% 28%;
+  --highlight: 44 95% 56%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 /* Sol: el amarillo de la plantilla 1 (#117). La única paleta con texto
@@ -88,6 +104,8 @@
   --subtle-hover: 48 85% 86%;
   --subtle-foreground: 42 85% 24%;
   --chart-1: 45 90% 45%;
+  --highlight: 200 85% 55%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="indigo"], .dark[data-ui-palette="indigo"]) {
@@ -98,6 +116,8 @@
   --subtle-hover: 243 38% 23%;
   --subtle-foreground: 243 78% 82%;
   --chart-1: 243 82% 70%;
+  --highlight: 45 90% 60%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="ocean"], .dark[data-ui-palette="ocean"]) {
@@ -108,6 +128,8 @@
   --subtle-hover: 202 42% 22%;
   --subtle-foreground: 199 80% 78%;
   --chart-1: 199 86% 62%;
+  --highlight: 38 90% 60%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="violet"], .dark[data-ui-palette="violet"]) {
@@ -118,6 +140,8 @@
   --subtle-hover: 270 38% 23%;
   --subtle-foreground: 270 78% 82%;
   --chart-1: 270 78% 70%;
+  --highlight: 48 92% 60%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="emerald"], .dark[data-ui-palette="emerald"]) {
@@ -128,6 +152,8 @@
   --subtle-hover: 158 36% 21%;
   --subtle-foreground: 158 68% 78%;
   --chart-1: 158 68% 56%;
+  --highlight: 48 90% 58%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="ruby"], .dark[data-ui-palette="ruby"]) {
@@ -138,6 +164,8 @@
   --subtle-hover: 350 38% 22%;
   --subtle-foreground: 350 78% 82%;
   --chart-1: 350 78% 66%;
+  --highlight: 44 92% 58%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="amber"], .dark[data-ui-palette="amber"]) {
@@ -148,6 +176,8 @@
   --subtle-hover: 35 40% 21%;
   --subtle-foreground: 35 82% 78%;
   --chart-1: 35 92% 60%;
+  --highlight: 350 78% 68%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="cyan"], .dark[data-ui-palette="cyan"]) {
@@ -158,6 +188,8 @@
   --subtle-hover: 185 40% 21%;
   --subtle-foreground: 185 80% 78%;
   --chart-1: 185 80% 55%;
+  --highlight: 44 92% 60%;
+  --highlight-foreground: 240 6% 5%;
 }
 
 :is(.dark [data-ui-palette="sun"], .dark[data-ui-palette="sun"]) {
@@ -168,4 +200,32 @@
   --subtle-hover: 48 40% 21%;
   --subtle-foreground: 48 90% 78%;
   --chart-1: 50 95% 58%;
+  --highlight: 200 82% 62%;
+  --highlight-foreground: 240 6% 5%;
+}
+
+/* Escenario: la paleta de la casa (www.piensait.com), rojo con realce ámbar.
+   Rojo como `ruby`; el realce va con tinta encima en los dos temas. */
+[data-ui-palette="stage"] {
+  --primary: 350 75% 45%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 350 75% 45%;
+  --subtle: 350 60% 96%;
+  --subtle-hover: 350 52% 91%;
+  --subtle-foreground: 350 62% 32%;
+  --chart-1: 350 75% 45%;
+  --highlight: 44 95% 55%;
+  --highlight-foreground: 240 6% 5%;
+}
+
+:is(.dark [data-ui-palette="stage"], .dark[data-ui-palette="stage"]) {
+  --primary: 350 78% 66%;
+  --primary-foreground: 350 45% 10%;
+  --ring: 350 78% 66%;
+  --subtle: 350 38% 17%;
+  --subtle-hover: 350 38% 22%;
+  --subtle-foreground: 350 78% 82%;
+  --chart-1: 350 78% 66%;
+  --highlight: 44 95% 58%;
+  --highlight-foreground: 240 6% 5%;
 }

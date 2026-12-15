@@ -44,7 +44,7 @@ const lightnessOf = (token: string) => Number.parseFloat(token.split(/\s+/)[2]);
  * ve la página. `classic` no redefine nada y equivale al tema a secas.
  */
 const looksCss = readFileSync(path.resolve(process.cwd(), "src/styles/looks.css"), "utf8");
-const LOOKS = ["soft", "deep", "flat", "poster"] as const;
+const LOOKS = ["soft", "deep", "flat", "poster", "poster-paper"] as const;
 
 function lookTokens(look: (typeof LOOKS)[number], scope: "light" | "dark"): Record<string, string> {
   const selector = scope === "light" ? `[data-ui-look="${look}"] {` : `.dark [data-ui-look="${look}"]`;
@@ -139,6 +139,7 @@ describe("contraste AA de los pares más usados", () => {
     ["--destructive-foreground", "--destructive"],
     ["--success-foreground", "--success"],
     ["--warning-foreground", "--warning"],
+    ["--highlight-foreground", "--highlight"],
     ["--secondary-foreground", "--secondary"],
     ["--accent-foreground", "--accent"],
     ["--subtle-foreground", "--subtle"],
@@ -189,7 +190,7 @@ describe("paletas incluidas", () => {
   // prueba de arriba solo mira `:root` y `.dark`. Sol es la que lo hizo
   // evidente: blanco sobre amarillo no llega a AA (#117).
   const palettesCss = readFileSync(path.resolve(process.cwd(), "src/styles/palettes.css"), "utf8");
-  const PALETTES = ["indigo", "ocean", "violet", "emerald", "ruby", "amber", "cyan", "sun"] as const;
+  const PALETTES = ["indigo", "ocean", "violet", "emerald", "ruby", "amber", "cyan", "sun", "stage"] as const;
 
   function paletteTokens(palette: string, scope: "light" | "dark"): Record<string, string> {
     const selector = scope === "light" ? `[data-ui-palette="${palette}"] {` : `.dark [data-ui-palette="${palette}"]`;
@@ -217,7 +218,44 @@ describe("paletas incluidas", () => {
     }
   });
 
-  it("las ocho están en BUNDLED_PALETTES, en el mismo orden", async () => {
+  it.each(PALETTES)("%s: el realce (--highlight) está definido y es AA con su texto, en los dos temas (#240)", (palette) => {
+    for (const [name, base, scope] of [
+      ["claro", light, "light"],
+      ["oscuro", dark, "dark"],
+    ] as const) {
+      const own = paletteTokens(palette, scope);
+      expect(own["--highlight"], `${palette} --highlight en ${name}`).toBeDefined();
+      expect(own["--highlight-foreground"], `${palette} --highlight-foreground en ${name}`).toBeDefined();
+      const theme = { ...base, ...own };
+      const ratio = contrastRatio(parseHsl(theme["--highlight-foreground"]), parseHsl(theme["--highlight"]));
+      expect(ratio, `${palette} realce en ${name}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(PALETTES)("%s: no redefine --accent (el hover sigue neutro, #240)", (palette) => {
+    for (const scope of ["light", "dark"] as const) {
+      expect(paletteTokens(palette, scope)["--accent"], `${palette} en ${scope}`).toBeUndefined();
+    }
+  });
+
+  it("stage: primario rojo y realce ámbar", () => {
+    const hue = (token: string) => Number.parseFloat(token.split(/\s+/)[0]);
+    for (const scope of ["light", "dark"] as const) {
+      const t = paletteTokens("stage", scope);
+      expect(hue(t["--primary"]), `primario en ${scope}`).toBeGreaterThanOrEqual(340);
+      expect(hue(t["--highlight"]), `realce en ${scope}`).toBeGreaterThanOrEqual(38);
+      expect(hue(t["--highlight"]), `realce en ${scope}`).toBeLessThanOrEqual(50);
+    }
+  });
+
+  it("los valores de fábrica de --highlight son literales (no var()) y AA en :root y .dark", () => {
+    for (const [name, theme] of [["claro", light], ["oscuro", dark]] as const) {
+      expect(theme["--highlight"], name).toMatch(/^[\d.]+ [\d.]+% [\d.]+%$/);
+      expect(theme["--highlight-foreground"], name).toMatch(/^[\d.]+ [\d.]+% [\d.]+%$/);
+    }
+  });
+
+  it("las nueve están en BUNDLED_PALETTES, en el mismo orden", async () => {
     const { BUNDLED_PALETTES } = await import("../lib/appearance-presets");
     expect(BUNDLED_PALETTES.map((p) => p.id)).toEqual([...PALETTES]);
   });
@@ -295,6 +333,36 @@ describe("estilo poster", () => {
     expect(lookTokens("poster", "light")["--raised-border"]).toBe("0 0% 10%");
     expect(lookTokens("poster", "dark")["--raised-border"]).toBe("0 0% 85%");
     expect(lookTokens("poster", "light")["--border"]).toBe(light["--border"]);
+  });
+});
+
+describe("estilo poster-paper (#240)", () => {
+  it("es poster con neutros de papel: misma forma, trazo, sombra y titulares", () => {
+    for (const scope of ["light", "dark"] as const) {
+      const base = lookTokens("poster", scope);
+      const paper = lookTokens("poster-paper", scope);
+      for (const name of [
+        "--radius", "--shadow-sm", "--shadow-raised", "--shadow-bar", "--stroke", "--shadow-control",
+        "--shadow-control-active", "--press-offset", "--heading-case", "--heading-tracking",
+      ]) {
+        expect(paper[name], `${name} en ${scope}`).toBe(base[name]);
+      }
+    }
+  });
+
+  it("los neutros son cálidos en claro (papel) y de tinta en oscuro", () => {
+    const hue = (token: string) => Number.parseFloat(token.split(/\s+/)[0]);
+    expect(hue(lookTokens("poster-paper", "light")["--ground"])).toBe(40);
+    expect(lookTokens("poster-paper", "dark")["--ground"]).toBe("240 6% 5%");
+  });
+
+  it("no toca la identidad ni el realce", () => {
+    for (const scope of ["light", "dark"] as const) {
+      const p = lookTokens("poster-paper", scope);
+      for (const name of ["--primary", "--foreground", "--muted-foreground", "--highlight"]) {
+        expect(p[name], `${name} en ${scope}`).toBeUndefined();
+      }
+    }
   });
 });
 

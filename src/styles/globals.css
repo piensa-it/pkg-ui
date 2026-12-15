@@ -113,6 +113,12 @@
     --warning: 38 92% 50%;
     --warning-foreground: 48 96% 8%;
 
+    /* Realce de marca (#240): un color de relleno con tinta encima, distinto
+       de `--accent` (el gris de hover). Valores literales: cada paleta lo
+       redefine con su tono. */
+    --highlight: 45 93% 56%;
+    --highlight-foreground: 240 6% 5%;
+
     --border: 0 0% 87%;
     --input: 0 0% 84%;
     --ring: 243 75% 59%;
@@ -478,6 +484,9 @@
 
     --warning: 38 92% 55%;
     --warning-foreground: 48 96% 8%;
+
+    --highlight: 45 90% 60%;
+    --highlight-foreground: 240 6% 5%;
 
     --border: 0 0% 22%;
     --input: 0 0% 24%;

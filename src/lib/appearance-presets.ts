@@ -2,7 +2,7 @@
  * Lo que el sistema de diseño trae de fábrica y un panel de apariencia puede
  * ofrecer: las seis paletas y los cuatro presets tipográficos, con su nombre.
  */
-/** Las ocho paletas incluidas, con su nombre. */
+/** Las nueve paletas incluidas, con su nombre. */
 export const BUNDLED_PALETTES: readonly { id: string; label: string }[] = [
   { id: "indigo", label: "Índigo" },
   { id: "ocean", label: "Océano" },
@@ -12,6 +12,7 @@ export const BUNDLED_PALETTES: readonly { id: string; label: string }[] = [
   { id: "amber", label: "Ámbar" },
   { id: "cyan", label: "Cian" },
   { id: "sun", label: "Sol" },
+  { id: "stage", label: "Escenario" },
 ];
 
 /** Los cinco presets tipográficos, con su nombre. */
@@ -24,7 +25,7 @@ export const FONT_PRESETS: readonly { id: string; label: string }[] = [
 ];
 
 /**
- * Los cinco estilos visuales, con su nombre. `classic` es el de fábrica y
+ * Los seis estilos visuales, con su nombre. `classic` es el de fábrica y
  * no redefine ningún token. Ver `looks.css`.
  */
 export const BUNDLED_LOOKS: readonly { id: string; label: string }[] = [
@@ -33,4 +34,5 @@ export const BUNDLED_LOOKS: readonly { id: string; label: string }[] = [
   { id: "deep", label: "Profundo" },
   { id: "flat", label: "Plano" },
   { id: "poster", label: "Afiche" },
+  { id: "poster-paper", label: "Afiche en papel" },
 ];
