@@ -13,7 +13,7 @@ export interface LibraryRelease {
 }
 
 /** Versión compilada del paquete. Debe coincidir con `package.json`. */
-export const UI_LIBRARY_VERSION = "1.10.0";
+export const UI_LIBRARY_VERSION = "2.0.0";
 
 /**
  * Notas de migración de la 1.0.0 (#150), ya escritas y listas — pendientes
@@ -39,6 +39,18 @@ export const UI_LIBRARY_RELEASES: readonly LibraryRelease[] = [
   {
     version: UI_LIBRARY_VERSION,
     channel: "current",
+    migration: [
+      "`<Button asChild disabled>` deja el enlace inerte: no navega ni con clic ni con teclado. Si esperabas que siguiera navegando, quita `disabled`. Sin React, pon `aria-disabled=\"true\"` y quita el `href` a mano.",
+      "`Reveal` cambia de atributos: `data-ui-reveal` y `data-ui-motion` pasan a `data-reveal`, `data-revealed` y `data-reveal-armed`, y la animación es una transición. Si tu CSS o tus pruebas apuntaban a los atributos viejos, cámbialos.",
+      "`aria-disabled=\"true\"` ahora atenúa `Button`, `Input`, `Textarea` y `Checkbox` (solo opacidad; el puntero sigue funcionando). Para recuperar la opacidad plena, `className=\"aria-disabled:opacity-100\"`.",
+      "El preset de Tailwind añade el color `highlight`. Si tu app ya tenía uno con ese nombre, renómbralo o extiéndelo después del preset.",
+      "Nuevo, sin cambios de código: `Marquee`, `Carousel`, `Rating`, `TestimonialCard`, la ruta `@piensa-it/ui-library/reveal`, el token `--highlight`, la paleta `stage`, el estilo `poster-paper` y Anton en `fonts.css`.",
+    ],
+  },
+  {
+    version: "1.10.0",
+    channel: "maintenance",
+    publishedAt: "2026-12-14",
     migration: [
       "Solo añade: subir no requiere cambios de código. Hay un estilo nuevo, «Afiche» (`data-ui-look=\"poster\"`): esquinas rectas, sombra dura, trazo de tinta y botones que se hunden al pulsar. También hay una fuente de titulares opcional, Anton (`data-ui-font=\"anton\"`). Los dos son elegibles: sin elegirlos, todo se ve igual. Si tu app tiene un selector de estilos con una lista propia, añade `poster`.",
     ],

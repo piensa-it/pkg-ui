@@ -33,9 +33,9 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-14
 
-Épica #235 (2.0.0).
+Épica #235: Afiche completo para www.piensait.com y las webs de la casa.
 
 ### Breaking
 
@@ -46,7 +46,7 @@ arreglos es un cambio incompatible: subir es seguro.
 - **`aria-disabled` ahora atenúa `Button`, `Input`, `Textarea` y `Checkbox`** (#239). `disabledStyles` suma `aria-disabled:opacity-50` (solo opacidad: no bloquea el puntero, para poder explicar el porqué en un Tooltip) y `aria-disabled:[&:is(a)]:pointer-events-none` solo para enlaces.
   - **Qué hacer:** si marcabas un control con `aria-disabled` y lo querías a plena opacidad, pásale `className="aria-disabled:opacity-100"`. Si necesitabas que un `<button aria-disabled>` no reciba clics, ignóralos en el manejador (es lo correcto para accesibilidad).
 - **El preset de Tailwind añade el color `highlight`** (#240), que puede chocar con un `highlight` propio de tu `theme.extend.colors`.
-  - **Qué hacer:** si ya definías `highlight`, renómbralo o conserva el tuyo extendiendo después del preset; si no, no hay nada que cambiar (en clásico resuelve al color primario).
+  - **Qué hacer:** si ya definías `highlight`, renómbralo o conserva el tuyo extendiendo después del preset; si no, no hay nada que cambiar. Por defecto es un ámbar; cada paleta incluida trae el suyo, y una paleta propia (`createPalette`) hereda el de fábrica.
 
 ### Added
 
@@ -65,13 +65,6 @@ arreglos es un cambio incompatible: subir es seguro.
 - **`LanguageSwitcher` y `ThemeToggle` toman el trazo de `poster`** (#238), como el resto de controles segmentados.
 - **`PublicHeader` en `poster` ya no lleva sombra dura al hacer scroll** (#237), solo su borde inferior. El token `--shadow-bar` vale `0 0 #0000` (no `none`) para que el `box-shadow` compuesto de Tailwind siga siendo válido.
 - **El selector de paleta de `AppearanceSettings` muestra también el realce** (#240).
-
-### Fixed
-
-- **`Carousel`: `onFocus`, `onBlur` y `onKeyDown` del consumidor se suman a los internos** en vez de reemplazarlos (#243); antes se perdía la pausa y el paro del avance automático.
-- **`Marquee`: `className` y `ref` van al mismo elemento externo** con y sin movimiento reducido, y la detección de React 19 es numérica (#241).
-- **`Reveal`: ya no parpadea sobre el pliegue** (se arma antes de pintar y lo ya visible se revela sin transición), admite elegir la variante con `data-reveal` y `observeReveal()` no falla en servidor (#242).
-- **`Button asChild disabled`: solo un `<a>` nativo pierde el `href`**; un `<button>` hijo queda deshabilitado y un Link de router conserva sus props (#239).
 
 ## [1.10.0] - 2026-12-14
 

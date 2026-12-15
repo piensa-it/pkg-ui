@@ -1,14 +1,14 @@
 {
   "_lee_esto": "Constancia de que lint, tipos, pruebas con cobertura, contrato, paquete, React 18, Storybook y la suite de navegador pasaron en verde antes de este commit, dentro de la imagen de Playwright del CI, para que GitHub Actions no las repita. Se genera sola con `npm run pruebas`; no se edita a mano. Ver DEPLOYMENT.md.",
   "version_formato": 2,
-  "hash": "18cd3827d2b9e993684b2cd9e0bb3eebcfff42b3a36d8e98258b520b2d318862",
+  "hash": "f2cc84e291cd40a5145e517f763bf8d6af1048e4351ce381d5eb38e0c15de03a",
   "playwright": "1.62.1",
   "pruebas": {
-    "pasaron": 130,
+    "pasaron": 140,
     "inestables": 0,
     "omitidas": 0,
     "fallaron": 0,
-    "duracion_ms": 110050
+    "duracion_ms": 141769
   },
   "verificaciones": {
     "auditoria": true,
@@ -18,10 +18,10 @@
     "contrato": true,
     "paquete": true,
     "react18": true,
-    "unitarias_pasaron": 1092,
+    "unitarias_pasaron": 1189,
     "storybook": true
   },
-  "generada": "2026-12-14T22:43:48.962Z",
+  "generada": "2026-12-15T01:13:25.142Z",
   "generada_por": {
     "nombre": "Andrés Montoya",
     "correo": "andres.montoya@piensait.com",
@@ -32,5 +32,5 @@
     "nodo": "v24.18.1",
     "arquitectura": "arm64"
   },
-  "commit_al_generar": "1c196a2d78015f4421e6c73063b6c9a37a9e54f6"
+  "commit_al_generar": "edbf09c541a5ac924667e0f12d5f7ab8866434a6"
 }
