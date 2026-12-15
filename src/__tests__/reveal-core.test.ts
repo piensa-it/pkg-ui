@@ -41,6 +41,19 @@ describe("observeReveal", () => {
     expect(document.querySelectorAll("[data-reveal-armed]")).toHaveLength(20);
   });
 
+  it("un elemento ya visible al armarse se revela de inmediato, sin pasar por oculto", () => {
+    vi.stubGlobal("IntersectionObserver", MockIO);
+    const root = page('<section data-reveal id="a"></section><section data-reveal id="b"></section>');
+    const a = root.querySelector("#a")!;
+    vi.spyOn(a, "getBoundingClientRect").mockReturnValue({ top: 100, bottom: 300 } as DOMRect);
+    observeReveal(root);
+    expect(a).toHaveAttribute("data-reveal-armed");
+    expect(a).toHaveAttribute("data-revealed", "true");
+    expect(root.querySelector("#b")).not.toHaveAttribute("data-revealed");
+    // once: el ya revelado no se observa más.
+    expect(instances[0].observed.has(a)).toBe(false);
+  });
+
   it("marca data-revealed al intersectar y deja de observar (once)", () => {
     vi.stubGlobal("IntersectionObserver", MockIO);
     const root = page('<section data-reveal id="a"></section>');

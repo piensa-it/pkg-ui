@@ -22,6 +22,11 @@ export interface RevealOptions {
   rootMargin?: string;
 }
 
+function isInViewport(el: Element): boolean {
+  const rect = el.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+
 /**
  * Observa elementos concretos con UN solo IntersectionObserver. Devuelve la
  * función que deja de observar. Sin IntersectionObserver no hace nada y los
@@ -47,6 +52,13 @@ export function observeRevealElements(elements: Iterable<Element>, options: Reve
 
   for (const el of elements) {
     el.setAttribute("data-reveal-armed", "");
+    // Ya a la vista al armarse (sobre el pliegue): se revela en el mismo turno
+    // síncrono, antes de pintar, así nunca se ve el 1→0→1 de opacidad. El
+    // observador seguiría ahí solo si `once` es false (para volver a ocultarlo).
+    if (isInViewport(el)) {
+      el.setAttribute("data-revealed", "true");
+      if (el.getAttribute("data-reveal-once") !== "false") continue;
+    }
     observer.observe(el);
   }
   return () => observer.disconnect();
@@ -56,7 +68,8 @@ export function observeRevealElements(elements: Iterable<Element>, options: Reve
  * Busca todos los `[data-reveal]` bajo `root` y los observa con un único
  * observador. Devuelve la función de limpieza.
  */
-export function observeReveal(root: ParentNode = document, options: RevealOptions = {}): () => void {
-  if (typeof IntersectionObserver === "undefined") return () => {};
-  return observeRevealElements(root.querySelectorAll("[data-reveal]"), options);
+export function observeReveal(root?: ParentNode, options: RevealOptions = {}): () => void {
+  // `document` se resuelve después de la guarda: en servidor no existe.
+  if (typeof IntersectionObserver === "undefined" || typeof document === "undefined") return () => {};
+  return observeRevealElements((root ?? document).querySelectorAll("[data-reveal]"), options);
 }

@@ -53,6 +53,18 @@ describe("Reveal", () => {
     expect(el).not.toHaveAttribute("data-revealed");
   });
 
+  it("el consumidor elige la variante con data-reveal", () => {
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    render(
+      <>
+        <Reveal data-testid="a" data-reveal="left">A</Reveal>
+        <Reveal data-testid="b">B</Reveal>
+      </>,
+    );
+    expect(screen.getByTestId("a")).toHaveAttribute("data-reveal", "left");
+    expect(screen.getByTestId("b")).toHaveAttribute("data-reveal", "");
+  });
+
   it("sin IntersectionObserver el contenido queda visible", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     render(<Reveal data-testid="bloque">Contenido</Reveal>);

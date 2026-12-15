@@ -2,24 +2,31 @@
    `@piensa-it/ui-library/reveal`. Ver src/lib/reveal-core.ts.
    El estado oculto SOLO existe en elementos con `data-reveal-armed`, que pone
    quien los observa: sin JavaScript (o sin observador) el contenido es visible. */
-[data-reveal][data-reveal-armed]:not([data-revealed]) {
-  opacity: 0;
-  transform: translateY(16px) scale(0.98);
-}
-[data-reveal="scale"][data-reveal-armed]:not([data-revealed]) {
-  transform: translateY(16px) scale(0.94);
-}
-[data-reveal="left"][data-reveal-armed]:not([data-revealed]) {
-  transform: translateX(-24px);
-}
-[data-reveal="right"][data-reveal-armed]:not([data-revealed]) {
-  transform: translateX(24px);
-}
-[data-reveal][data-reveal-armed] {
-  transition:
-    opacity 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+/* En `@layer components`: una clase `transition-*` o `duration-*` del consumidor
+   (utilities) le gana. La declaración del orden evita que, al importarse antes
+   que Tailwind, esta capa quede por debajo de `theme` y `base`. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-reveal][data-reveal-armed]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  [data-reveal="scale"][data-reveal-armed]:not([data-revealed]) {
+    transform: translateY(16px) scale(0.94);
+  }
+  [data-reveal="left"][data-reveal-armed]:not([data-revealed]) {
+    transform: translateX(-24px);
+  }
+  [data-reveal="right"][data-reveal-armed]:not([data-revealed]) {
+    transform: translateX(24px);
+  }
+  [data-reveal][data-reveal-armed] {
+    transition:
+      opacity 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
