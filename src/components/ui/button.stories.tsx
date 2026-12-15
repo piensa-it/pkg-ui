@@ -63,6 +63,26 @@ export const Link: Story = { args: { variant: "link" } };
 
 export const Disabled: Story = { args: { disabled: true } };
 
+/**
+ * Un enlace con forma de botón se deshabilita de verdad (2.0.0): `asChild` +
+ * `disabled` le quita el `href`, lo saca del tabulado y le pone
+ * `aria-disabled="true"`. En Astro o HTML estático: `<a aria-disabled="true">`
+ * con `buttonVariants()` y **sin `href`**.
+ */
+export const EnlaceDeshabilitado: Story = {
+  name: "Enlace deshabilitado",
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button {...args} asChild>
+        <a href="#destino">Enlace activo</a>
+      </Button>
+      <Button {...args} asChild disabled>
+        <a href="#destino">Enlace deshabilitado</a>
+      </Button>
+    </div>
+  ),
+};
+
 export const ConIcono: Story = {
   name: "Con ícono",
   render: (args) => (
