@@ -33,6 +33,46 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
+## [Unreleased]
+
+Épica #235 (2.0.0).
+
+### Breaking
+
+- **`Button asChild disabled` ahora deja el enlace realmente inerte** (#239). Antes `disabled` se descartaba y el enlace seguía navegando. Ahora el hijo recibe `aria-disabled="true"`, `tabIndex={-1}` y su `onClick` queda vetado con `preventDefault()`. Un `<a>` nativo además pierde el `href`; cualquier otro hijo (Link de Next o de React Router, `<button>`, componente propio) conserva sus props y recibe `disabled`.
+  - **Qué hacer:** si usabas `<Button asChild disabled><a href>` esperando que el enlace siguiera funcionando, quita `disabled`. Si dependías de que un `<Link>` deshabilitado navegara, ya no lo hace. Sin React, pon `aria-disabled="true"` y **quita el `href`** a mano.
+- **`Reveal` cambia de atributos y de mecanismo** (#242). `data-ui-reveal` y `data-ui-motion` desaparecen: ahora son `data-reveal` (variante), `data-revealed` y `data-reveal-armed`, compartidos con el script sin React `@piensa-it/ui-library/reveal`. La animación pasa de keyframes a una transición de `opacity`/`transform`, y solo oculta elementos armados (sin JavaScript el contenido se ve).
+  - **Qué hacer:** si tenías CSS o pruebas apuntando a `[data-ui-reveal]` o `[data-ui-motion]`, cámbialos por `[data-reveal]`, `[data-revealed]` o `[data-reveal-armed]`. Si sobrescribías los `@keyframes`, sobrescribe la transición (una clase `transition-*` tuya ya le gana: el CSS vive en `@layer components`).
+- **`aria-disabled` ahora atenúa `Button`, `Input`, `Textarea` y `Checkbox`** (#239). `disabledStyles` suma `aria-disabled:opacity-50` (solo opacidad: no bloquea el puntero, para poder explicar el porqué en un Tooltip) y `aria-disabled:[&:is(a)]:pointer-events-none` solo para enlaces.
+  - **Qué hacer:** si marcabas un control con `aria-disabled` y lo querías a plena opacidad, pásale `className="aria-disabled:opacity-100"`. Si necesitabas que un `<button aria-disabled>` no reciba clics, ignóralos en el manejador (es lo correcto para accesibilidad).
+- **El preset de Tailwind añade el color `highlight`** (#240), que puede chocar con un `highlight` propio de tu `theme.extend.colors`.
+  - **Qué hacer:** si ya definías `highlight`, renómbralo o conserva el tuyo extendiendo después del preset; si no, no hay nada que cambiar (en clásico resuelve al color primario).
+
+### Added
+
+- **`Marquee`: cinta infinita sobre Ark UI** (#241), con pausa por hover, foco y botón, y sin animación con `prefers-reduced-motion` (fila desplazable). Sale ya en el HTML de servidor, sin hidratar.
+- **`Carousel`: carrusel accesible sobre Ark UI** (#243), con flechas, puntos, teclado y avance automático opcional que se detiene al usarlo, se pausa con hover o foco y respeta `prefers-reduced-motion`.
+- **`Rating`** (#244): valoración con estrellas sobre Ark `RatingGroup`, de solo lectura o interactiva.
+- **`TestimonialCard`** (#244): tarjeta de testimonio con fuente verificable.
+- **Subruta `@piensa-it/ui-library/reveal`** (#242): `observeReveal()` sin React para webs estáticas (Astro), con un solo `IntersectionObserver`; comparte núcleo y atributos con `Reveal`.
+- **Token `--highlight`** (#240): color de realce de la paleta, expuesto como `highlight` en el preset.
+- **Paleta `stage`** (#240): rojo y ámbar, con su realce.
+- **Estilo `poster-paper`** (#240): el afiche con neutros de papel y tinta.
+- **Fuente `Anton` en `dist/fonts.css`** (#236): `fonts.css` es la única fuente de verdad de las tipografías publicadas.
+
+### Changed
+
+- **`LanguageSwitcher` y `ThemeToggle` toman el trazo de `poster`** (#238), como el resto de controles segmentados.
+- **`PublicHeader` en `poster` ya no lleva sombra dura al hacer scroll** (#237), solo su borde inferior. El token `--shadow-bar` vale `0 0 #0000` (no `none`) para que el `box-shadow` compuesto de Tailwind siga siendo válido.
+- **El selector de paleta de `AppearanceSettings` muestra también el realce** (#240).
+
+### Fixed
+
+- **`Carousel`: `onFocus`, `onBlur` y `onKeyDown` del consumidor se suman a los internos** en vez de reemplazarlos (#243); antes se perdía la pausa y el paro del avance automático.
+- **`Marquee`: `className` y `ref` van al mismo elemento externo** con y sin movimiento reducido, y la detección de React 19 es numérica (#241).
+- **`Reveal`: ya no parpadea sobre el pliegue** (se arma antes de pintar y lo ya visible se revela sin transición), admite elegir la variante con `data-reveal` y `observeReveal()` no falla en servidor (#242).
+- **`Button asChild disabled`: solo un `<a>` nativo pierde el `href`**; un `<button>` hijo queda deshabilitado y un Link de router conserva sus props (#239).
+
 ## [1.10.0] - 2026-12-14
 
 ### Added
