@@ -166,8 +166,8 @@
   --radius: 0.125rem;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
-  /* Una barra no lleva sombra dura: solo su borde inferior con el trazo. */
-  --shadow-bar: none;
+  /* Una barra no lleva sombra dura: solo su borde inferior con el trazo. Es `0 0 #0000` y no `none` para que el `box-shadow` compuesto de Tailwind (anillos) siga siendo válido. */
+  --shadow-bar: 0 0 #0000;
   --stroke: 2px;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
@@ -194,7 +194,7 @@
   --accent: 0 0% 20%;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
-  --shadow-bar: none;
+  --shadow-bar: 0 0 #0000;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
 }
@@ -218,7 +218,7 @@
   --radius: 0.125rem;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
-  --shadow-bar: none;
+  --shadow-bar: 0 0 #0000;
   --stroke: 2px;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
@@ -241,7 +241,7 @@
   --accent: 240 5% 19%;
   --shadow-sm: 3px 3px 0 hsl(var(--foreground));
   --shadow-raised: 6px 6px 0 hsl(var(--foreground));
-  --shadow-bar: none;
+  --shadow-bar: 0 0 #0000;
   --shadow-control: 4px 4px 0 hsl(var(--foreground));
   --shadow-control-active: 2px 2px 0 hsl(var(--foreground));
 }

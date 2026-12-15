@@ -296,8 +296,8 @@ describe("elevación de barra (--shadow-bar, #237)", () => {
   });
 
   it("poster la apaga en claro y en oscuro", () => {
-    expect(lookTokens("poster", "light")["--shadow-bar"]).toBe("none");
-    expect(lookTokens("poster", "dark")["--shadow-bar"]).toBe("none");
+    expect(lookTokens("poster", "light")["--shadow-bar"]).toBe("0 0 #0000");
+    expect(lookTokens("poster", "dark")["--shadow-bar"]).toBe("0 0 #0000");
   });
 
   it("el encabezado cae a --shadow-sm y usa el trazo del estilo", () => {

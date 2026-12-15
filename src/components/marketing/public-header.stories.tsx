@@ -58,7 +58,7 @@ export const Default: Story = {
 /**
  * Página alta con el encabezado `sticky` ya desplazado: sirve para ver el
  * estado «con scroll» (borde y elevación de barra). En `poster` la barra no
- * lleva sombra dura (`--shadow-bar: none`), solo su borde inferior (#237).
+ * lleva sombra dura (`--shadow-bar: 0 0 #0000`), solo su borde inferior (#237).
  */
 export const ConScroll: Story = {
   name: "Con scroll (elevación de barra)",
