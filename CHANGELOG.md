@@ -33,6 +33,12 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
+## [2.1.0] - 2026-12-22
+
+### Added
+
+- **`SidebarIdentity` admite la marca propia del sistema** (#246): `system.wordmark` (un `ReactNode`, p. ej. un SVG o `<img>`) reemplaza el texto de `name` en el menú desplegado. El nombre sigue disponible para lectores de pantalla, el menú plegado conserva su nombre accesible y sus iniciales, y una marca más ancha que la columna se recorta sin desbordar el menú. Sin `wordmark`, todo queda igual.
+
 ## [2.0.0] - 2026-12-14
 
 Épica #235: Afiche completo para www.piensait.com y las webs de la casa.

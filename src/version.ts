@@ -13,7 +13,7 @@ export interface LibraryRelease {
 }
 
 /** Versión compilada del paquete. Debe coincidir con `package.json`. */
-export const UI_LIBRARY_VERSION = "2.0.0";
+export const UI_LIBRARY_VERSION = "2.1.0";
 
 /**
  * Notas de migración de la 1.0.0 (#150), ya escritas y listas — pendientes
@@ -39,6 +39,14 @@ export const UI_LIBRARY_RELEASES: readonly LibraryRelease[] = [
   {
     version: UI_LIBRARY_VERSION,
     channel: "current",
+    migration: [
+      "Solo añade: subir no requiere cambios de código. `SidebarIdentity` acepta `system.wordmark` (#246) para mostrar la marca propia del sistema en lugar del texto de `name` en el menú desplegado; `name` sigue dando el nombre accesible y las iniciales del menú plegado.",
+    ],
+  },
+  {
+    version: "2.0.0",
+    channel: "maintenance",
+    publishedAt: "2026-12-14",
     migration: [
       "`<Button asChild disabled>` deja el enlace inerte: no navega ni con clic ni con teclado. Si esperabas que siguiera navegando, quita `disabled`. Sin React, pon `aria-disabled=\"true\"` y quita el `href` a mano.",
       "`Reveal` cambia de atributos: `data-ui-reveal` y `data-ui-motion` pasan a `data-reveal`, `data-revealed` y `data-reveal-armed`, y la animación es una transición. Si tu CSS o tus pruebas apuntaban a los atributos viejos, cámbialos.",
