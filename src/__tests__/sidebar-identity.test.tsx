@@ -117,3 +117,47 @@ describe("SidebarIdentity", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
+
+/**
+ * Marca propia del sistema (#246): `wordmark` se pinta en lugar del texto,
+ * pero `name` sigue siendo el texto del nombre accesible y de las iniciales.
+ */
+describe("SidebarIdentity — marca propia (wordmark)", () => {
+  const Marca = () => <span data-testid="marca">ACORELINK</span>;
+
+  it("desplegado pinta la marca en lugar del texto, y el nombre sigue disponible para lectores de pantalla", () => {
+    render(<SidebarIdentity system={{ name: "AcoreLink", wordmark: <Marca /> }} />);
+    const marca = screen.getByTestId("marca");
+    expect(marca).toBeInTheDocument();
+    // La marca es visual: no se lee letra por letra; el nombre va en texto accesible.
+    expect(marca.closest("[aria-hidden='true']")).not.toBeNull();
+    expect(screen.getByText("AcoreLink")).toHaveClass("sr-only");
+  });
+
+  it("la marca no empuja la columna: su contenedor recorta y escala lo que sobra", () => {
+    render(<SidebarIdentity system={{ name: "AcoreLink", wordmark: <Marca /> }} />);
+    const contenedor = screen.getByTestId("marca").parentElement!;
+    expect(contenedor).toHaveClass("min-w-0", "overflow-hidden");
+  });
+
+  it("plegado, el nombre accesible sale de `name`, no de la marca", () => {
+    render(
+      <SidebarIdentity
+        collapsed
+        system={{ name: "AcoreLink", wordmark: <Marca /> }}
+        company={{ caption: "Compañía", value: "acme", label: "Acme S.A." }}
+        module={{ caption: "Módulo", value: "cxp", label: "Cuentas por pagar" }}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "AcoreLink · Acme S.A. · Cuentas por pagar" })).toBeInTheDocument();
+    expect(screen.queryByTestId("marca")).not.toBeInTheDocument();
+    // Sin logo, las iniciales siguen saliendo de `name`.
+    expect(screen.getByText("AC")).toBeInTheDocument();
+  });
+
+  it("sin `wordmark` se ve como siempre: el texto visible y las iniciales", () => {
+    render(<SidebarIdentity system={{ name: "MiDivisa" }} />);
+    expect(screen.getByText("MiDivisa")).not.toHaveClass("sr-only");
+    expect(screen.getByText("MI")).toBeInTheDocument();
+  });
+});

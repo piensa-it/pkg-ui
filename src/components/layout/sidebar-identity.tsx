@@ -15,6 +15,19 @@ export interface SidebarIdentitySystem {
   logo?: React.ReactNode;
   /** Iniciales a mostrar sin logo. Por defecto se derivan de `name`. */
   initials?: string;
+  /**
+   * La marca del nombre, para pintarlo con la tipografía y el estilo de la
+   * marca en vez de como texto plano (#246). Si viene, se ve en lugar de
+   * `name` junto al logo; `name` sigue siendo el texto del nombre accesible
+   * (también plegado) y de las iniciales. Se recorta o se escala al ancho de
+   * la columna: una imagen o un SVG se ajustan solos.
+   *
+   * @example
+   * ```tsx
+   * <SidebarIdentity system={{ name: "AcoreLink", wordmark: <MarcaAcoreLink /> }} />
+   * ```
+   */
+  wordmark?: React.ReactNode;
 }
 
 /** Una opción de compañía o de módulo. Lo extra solo se ve en el diálogo. */
@@ -176,7 +189,21 @@ export const SidebarIdentity = React.forwardRef<HTMLDivElement, SidebarIdentityP
       <div ref={ref} className={cn("flex flex-col gap-ui-2xs px-ui-2xs py-ui-xs", className)} {...props}>
         <div className="flex items-center gap-ui-sm px-ui-sm py-ui-2xs">
           {mark}
-          <span className="w-full min-w-0 truncate text-ui-body-sm font-semibold text-sidebar-foreground">{system.name}</span>
+          {system.wordmark ? (
+            // La marca es visual: se oculta a los lectores de pantalla, que leen
+            // `name`, y se recorta o se escala sin empujar la columna.
+            <span className="flex w-full min-w-0 items-center">
+              <span className="sr-only">{system.name}</span>
+              <span
+                aria-hidden="true"
+                className="flex min-w-0 max-w-full items-center overflow-hidden text-sidebar-foreground [&_img]:h-auto [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full"
+              >
+                {system.wordmark}
+              </span>
+            </span>
+          ) : (
+            <span className="w-full min-w-0 truncate text-ui-body-sm font-semibold text-sidebar-foreground">{system.name}</span>
+          )}
         </div>
         {company ? <Segment segment={company} badge={badge} /> : null}
         {module ? <Segment segment={module} /> : null}

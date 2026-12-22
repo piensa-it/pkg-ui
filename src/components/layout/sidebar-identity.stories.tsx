@@ -152,6 +152,65 @@ export const Plegado: Story = {
 };
 
 /**
+ * Marca de ejemplo para `wordmark` (#246): letra de titulares, parte en
+ * contorno y parte llena, sin espacios. Una aplicación pasa la suya.
+ */
+function MarcaDeEjemplo({ texto = "LINK" }: { texto?: string }) {
+  return (
+    <span className="font-heading text-lg font-bold uppercase leading-none tracking-wide">
+      <span className="text-transparent [-webkit-text-stroke:1px_hsl(var(--sidebar-foreground))]">PIENSA</span>
+      <span>{texto}</span>
+    </span>
+  );
+}
+
+/**
+ * Con `wordmark`, el nombre se pinta con la marca del sistema en vez de como
+ * texto plano (#246). `name` sigue siendo el nombre accesible y la fuente de
+ * las iniciales.
+ */
+export const ConMarcaPropia: Story = {
+  name: "Con marca propia (wordmark)",
+  args: { system: { name: "PiensaLink", wordmark: <MarcaDeEjemplo /> } },
+  render: (args) => {
+    const Demo = () => {
+      const [empresa, setEmpresa] = useState("acme");
+      return (
+        <Armazon
+          brand={
+            <SidebarIdentity
+              {...args}
+              company={{ caption: "Compañía", value: empresa, options: empresas, onChange: setEmpresa }}
+              module={{ caption: "Módulo", value: "tesoreria", label: "Tesorería" }}
+            />
+          }
+        />
+      );
+    };
+    return <Demo />;
+  },
+};
+
+/** Plegado con `wordmark`: queda el logo o las iniciales, y el nombre accesible sale de `name`. */
+export const ConMarcaPropiaPlegado: Story = {
+  name: "Con marca propia, plegado",
+  args: { system: { name: "PiensaLink", wordmark: <MarcaDeEjemplo /> } },
+  render: (args) => (
+    <Armazon
+      defaultCollapsed
+      brand={<SidebarIdentity {...args} company={{ caption: "Compañía", value: "acme", label: "Acme S.A." }} />}
+    />
+  ),
+};
+
+/** Una marca más ancha que la columna se recorta dentro del espacio del nombre: no empuja el menú. */
+export const MarcaMuyAncha: Story = {
+  name: "Marca más ancha que la columna",
+  args: { system: { name: "PiensaLink", wordmark: <MarcaDeEjemplo texto="LINKENTERPRISEPLATFORM" /> } },
+  render: (args) => <Armazon brand={<SidebarIdentity {...args} company={{ caption: "Compañía", value: "acme", label: "Acme S.A." }} />} />,
+};
+
+/**
  * Cambiar de módulo no siempre es cambiar de pestaña: con `onSelect`, el
  * segmento abre lo que la aplicación quiera, aquí un `AppSwitcher` con
  * buscador. La compañía, sin opciones, es solo una etiqueta.
