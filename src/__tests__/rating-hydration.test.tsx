@@ -32,6 +32,10 @@ describe("Rating al hidratar", () => {
 
   async function hydrate(ui: React.ReactElement, beforeHydration?: () => void) {
     container.innerHTML = renderToString(ui);
+    // Solo cuenta lo que se avisa al hidratar. Con React 18, `renderToString`
+    // dentro de jsdom avisa de `useLayoutEffect`: Ark ve un `document` y cree
+    // que está en el navegador, cosa que en un servidor real no pasa.
+    consoleError.mockClear();
     beforeHydration?.();
     await React.act(async () => {
       root = hydrateRoot(container, ui);
@@ -55,6 +59,9 @@ describe("Rating al hidratar", () => {
     await hydrate(<Rating value={4} readOnly />, () => {
       container.querySelector("input")!.style.setProperty("caret-color", "transparent", "important");
     });
-    expect(consoleError.mock.calls.flat().map(String).join(" ")).toContain("caret-color");
+    // React 19 muestra el estilo; React 18 solo nombra el atributo que sobra.
+    expect(consoleError.mock.calls.flat().map(String).join(" ")).toMatch(
+      /caret-color|Extra attributes from the server.*style/s,
+    );
   });
 });
