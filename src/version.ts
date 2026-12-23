@@ -13,7 +13,7 @@ export interface LibraryRelease {
 }
 
 /** Versión compilada del paquete. Debe coincidir con `package.json`. */
-export const UI_LIBRARY_VERSION = "2.1.0";
+export const UI_LIBRARY_VERSION = "2.2.0";
 
 /**
  * Notas de migración de la 1.0.0 (#150), ya escritas y listas — pendientes
@@ -39,6 +39,14 @@ export const UI_LIBRARY_RELEASES: readonly LibraryRelease[] = [
   {
     version: UI_LIBRARY_VERSION,
     channel: "current",
+    migration: [
+      "Subir no requiere cambios de código, pero todos los avisos de `confirmAlert` cambian de aspecto: ahora llevan icono (#248) y su botón de confirmar se ve como la acción principal (#247). El icono sale de `variant`; elige otro con `tone` (`info`, `success`, `warning`, `destructive`) o con `icon`, y quítalo con `icon: null`. Si tienes capturas de referencia de esos avisos, regenéralas.",
+    ],
+  },
+  {
+    version: "2.1.0",
+    channel: "maintenance",
+    publishedAt: "2026-12-22",
     migration: [
       "Solo añade: subir no requiere cambios de código. `SidebarIdentity` acepta `system.wordmark` (#246) para mostrar la marca propia del sistema en lugar del texto de `name` en el menú desplegado; `name` sigue dando el nombre accesible y las iniciales del menú plegado.",
     ],
