@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Trash2 } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AlertDialogHost, confirmAlert, __alertDialogTestHooks } from "../components/ui/alert-dialog";
@@ -177,5 +178,60 @@ describe("alert-dialog · aspecto del botón de confirmar (#247)", () => {
     const { confirmar } = await abrir("destructive");
     expect(confirmar).toHaveClass("bg-destructive");
     expect(confirmar).not.toHaveClass("bg-primary");
+  });
+});
+
+describe("alert-dialog · icono según el tipo de aviso (#248)", () => {
+  const icono = () => screen.getByRole("alertdialog").querySelector<HTMLElement>("[data-tone]");
+
+  async function abrir(opciones: Partial<Parameters<typeof confirmAlert>[0]> = {}) {
+    render(<AlertDialogHost />);
+    confirmAlert({ title: "¿Seguro?", onConfirm: vi.fn(), ...opciones });
+    return screen.findByRole("alertdialog");
+  }
+
+  it.each([
+    ["info", "text-primary", "lucide-info"],
+    ["success", "text-success", "lucide-circle-check"],
+    ["warning", "text-warning", "lucide-triangle-alert"],
+    ["destructive", "text-destructive", "lucide-circle-alert"],
+  ] as const)("tono %s: su icono y su color", async (tone, color, svg) => {
+    await abrir({ tone });
+    expect(icono()).toHaveClass(color);
+    expect(icono()!.querySelector("svg")).toHaveClass(svg);
+  });
+
+  it("el tono no cambia el botón: una advertencia no confirma en destructivo", async () => {
+    const dialogo = await abrir({ tone: "warning" });
+    expect(within(dialogo).getByRole("button", { name: "Aceptar" })).toHaveClass("bg-primary");
+  });
+
+  it("un icono propio reemplaza al del tono y toma su color", async () => {
+    await abrir({ tone: "destructive", icon: <Trash2 data-testid="papelera" /> });
+    expect(icono()).toHaveClass("text-destructive");
+    expect(icono()).toContainElement(screen.getByTestId("papelera"));
+    expect(icono()!.querySelectorAll("svg")).toHaveLength(1);
+  });
+
+  it.each([
+    [undefined, "info"],
+    ["default", "info"],
+    ["destructive", "destructive"],
+  ] as const)("sin tone ni icon, variant %s usa el tono %s", async (variant, tono) => {
+    await abrir({ variant });
+    expect(icono()).toHaveAttribute("data-tone", tono);
+  });
+
+  it("icon: null no pinta icono ni deja su contenedor", async () => {
+    const dialogo = await abrir({ tone: "warning", icon: null });
+    expect(icono()).toBeNull();
+    expect(dialogo.querySelector("svg")).toBeNull();
+  });
+
+  it("es decorativo: el aviso se nombra y se describe solo con sus textos", async () => {
+    const dialogo = await abrir({ tone: "warning", description: "Cambia el total." });
+    expect(icono()).toHaveAttribute("aria-hidden", "true");
+    expect(dialogo).toHaveAccessibleName("¿Seguro?");
+    expect(dialogo).toHaveAccessibleDescription("Cambia el total.");
   });
 });

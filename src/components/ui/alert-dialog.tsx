@@ -1,21 +1,59 @@
 import * as React from "react";
 import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
 import { Portal } from "@ark-ui/react/portal";
+import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { backdropAnimation, dialogContentAnimation, elevationRing, overlayBackdrop } from "@/lib/style-helpers";
 import { actionFooterVariants } from "@/lib/recipes/action-footer";
 
+export type ConfirmAlertTone = "info" | "success" | "warning" | "destructive";
+
 export interface ConfirmAlertOptions {
   title: string;
   description?: string;
   confirmLabel?: string;
   cancelLabel?: string;
+  /** Aspecto del botón de confirmar. */
   variant?: "default" | "destructive";
+  /**
+   * Icono y color del aviso, con los mismos tonos que `Alert`. No cambia el
+   * botón: de eso se encarga `variant`. Por defecto sale de `variant`
+   * (`destructive` → `destructive`; los demás → `info`).
+   */
+  tone?: ConfirmAlertTone;
+  /**
+   * Reemplaza el icono del tono y toma su color (ej. una papelera). Es
+   * decorativo: los lectores de pantalla no lo anuncian. `null` lo quita.
+   */
+  icon?: React.ReactNode;
   surface?: "default" | "outline" | "elevated";
   onConfirm: () => void;
   onCancel?: () => void;
+}
+
+/** Mismos iconos que los ejemplos de `Alert`, para que cada tono se lea igual en toda la librería. */
+const TONES: Record<ConfirmAlertTone, { Icon: LucideIcon; className: string }> = {
+  info: { Icon: Info, className: "bg-primary/10 text-primary" },
+  success: { Icon: CircleCheck, className: "bg-success/10 text-success" },
+  warning: { Icon: TriangleAlert, className: "bg-warning/10 text-warning" },
+  destructive: { Icon: CircleAlert, className: "bg-destructive/10 text-destructive" },
+};
+
+function AlertIcon({ tone, icon }: { tone: ConfirmAlertTone; icon: React.ReactNode }) {
+  const { Icon, className } = TONES[tone];
+  const content = icon === undefined ? <Icon /> : icon;
+  if (content === null || content === false) return null;
+  return (
+    <div
+      aria-hidden="true"
+      data-tone={tone}
+      className={cn("flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5", className)}
+    >
+      {content}
+    </div>
+  );
 }
 
 type AlertState = (ConfirmAlertOptions & { open: boolean }) | null;
@@ -52,6 +90,7 @@ function getServerSnapshot() {
  * inicial en el botón "más seguro" (cancelar) y sin cierre por click afuera,
  * según el patrón WAI-ARIA para alertdialog.
  * @example confirmAlert({ title: "¿Eliminar el registro?", variant: "destructive", onConfirm: () => remove(id) })
+ * @example confirmAlert({ title: "¿Editar la tasa de cambio?", tone: "warning", onConfirm: () => save() })
  */
 function confirmAlert(options: ConfirmAlertOptions) {
   setState({ ...options, open: true });
@@ -110,15 +149,22 @@ function AlertDialogHost() {
               dialogContentAnimation,
             )}
           >
-            <div className="flex flex-col gap-ui-xs text-center sm:text-left">
-              <ArkDialog.Title className="font-heading text-lg font-semibold leading-snug tracking-tight">
-                {current?.title}
-              </ArkDialog.Title>
-              {current?.description ? (
-                <ArkDialog.Description className="text-sm text-muted-foreground">
-                  {current.description}
-                </ArkDialog.Description>
-              ) : null}
+            {/* En angosto el texto va centrado, así que el icono va encima; desde `sm`, a la izquierda. */}
+            <div className="flex flex-col items-center gap-ui-sm sm:flex-row sm:items-start">
+              <AlertIcon
+                tone={current?.tone ?? (current?.variant === "destructive" ? "destructive" : "info")}
+                icon={current?.icon}
+              />
+              <div className="flex w-full min-w-0 flex-1 flex-col gap-ui-xs text-center sm:text-left">
+                <ArkDialog.Title className="font-heading text-lg font-semibold leading-snug tracking-tight">
+                  {current?.title}
+                </ArkDialog.Title>
+                {current?.description ? (
+                  <ArkDialog.Description className="text-sm text-muted-foreground">
+                    {current.description}
+                  </ArkDialog.Description>
+                ) : null}
+              </div>
             </div>
             <div className={actionFooterVariants()}>
               <ArkDialog.CloseTrigger asChild>

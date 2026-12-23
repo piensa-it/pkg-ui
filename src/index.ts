@@ -105,7 +105,7 @@ export {
   type AppSwitcherItem,
   type AppSwitcherConfirm,
 } from "./components/ui/app-switcher";
-export { AlertDialogHost, confirmAlert, type ConfirmAlertOptions } from "./components/ui/alert-dialog";
+export { AlertDialogHost, confirmAlert, type ConfirmAlertOptions, type ConfirmAlertTone } from "./components/ui/alert-dialog";
 export { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter, type SheetProps } from "./components/ui/sheet";
 export { Popover, PopoverTrigger, PopoverContent, type PopoverProps, type PopoverTriggerProps, type PopoverContentProps } from "./components/ui/popover";
 export {

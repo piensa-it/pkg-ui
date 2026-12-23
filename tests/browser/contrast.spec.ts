@@ -126,6 +126,41 @@ test.describe("Contraste de color sobre componentes renderizados", () => {
     await expectNoContrastViolations(page);
   });
 
+  test("AlertDialog con icono y título largo a 320 px (#248)", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 600 });
+    await page.goto(storyUrl("ui-alertdialog--titulo-largo"));
+    await stabilize(page);
+    await page.getByRole("button", { name: "Título largo" }).click();
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toBeVisible();
+
+    const icon = (await dialog.locator("[data-tone]").boundingBox())!;
+    const title = (await dialog.getByRole("heading").boundingBox())!;
+    expect(Math.abs(icon.width - icon.height)).toBeLessThan(1);
+    expect(icon.y + icon.height).toBeLessThanOrEqual(title.y);
+    await expectNoContrastViolations(page);
+  });
+
+  // En navegador y no en jsdom: allí `getComputedStyle` es una foto fija, Ark
+  // no ve cambiar la animación y desmonta el aviso al instante.
+  test("AlertDialog conserva icono y título mientras se cierra (#248)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(storyUrl("ui-alertdialog--titulo-largo"));
+    await page.getByRole("button", { name: "Título largo" }).click();
+    const dialog = page.locator('[role="alertdialog"]');
+    await expect(dialog).toBeVisible();
+    await page.addStyleTag({
+      content: `[role="alertdialog"][data-state="closed"] { animation-duration: 1.5s !important; }`,
+    });
+
+    await page.getByRole("button", { name: "Editar la tasa" }).click();
+    await expect(dialog).toHaveAttribute("data-state", "closed");
+    await page.waitForTimeout(400);
+    await expect(dialog.locator('[data-tone="warning"] svg')).toBeAttached();
+    await expect(dialog.locator("h2")).toContainText("¿Editar la tasa");
+    await expect(dialog).toHaveCount(0);
+  });
+
   test("Toast visible", async ({ page }) => {
     await page.goto(storyUrl("ui-toast--default"));
     await stabilize(page);

@@ -170,6 +170,18 @@ describe("accesibilidad de overlays (abiertos)", () => {
     await expectNoA11yViolations();
   });
 
+  it.each(["info", "success", "warning", "destructive"] as const)(
+    "AlertDialog no tiene violaciones con el icono del tono %s (#248)",
+    async (tone) => {
+      render(<AlertDialogHost />);
+      confirmAlert({ title: "¿Guardar los cambios?", description: "Se aplican de inmediato.", tone, onConfirm: vi.fn() });
+      const dialogo = await screen.findByRole("alertdialog");
+      expect(dialogo.querySelector(`[data-tone="${tone}"]`)).not.toBeNull();
+
+      await expectNoA11yViolations();
+    },
+  );
+
   it("Toast no tiene violaciones con título y descripción", async () => {
     render(<Toaster />);
     act(() => {

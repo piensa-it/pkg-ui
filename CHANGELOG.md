@@ -35,6 +35,14 @@ arreglos es un cambio incompatible: subir es seguro.
 
 ## [Unreleased]
 
+### Added
+
+- **`confirmAlert` muestra un icono según el tipo de aviso** (#248): `tone` (`info`, `success`, `warning`, `destructive`) elige el icono y su color, e `icon` lo reemplaza por uno propio (`icon: null` lo quita). `tone` no cambia el botón; de eso se sigue encargando `variant`.
+
+### Changed
+
+- **Los avisos de `confirmAlert` que ya existen pasan a mostrar icono** (#248), sin tocar código: el destructivo si llevan `variant: "destructive"` y el de información en los demás. Para dejar uno como antes, `icon: null`.
+
 ### Fixed
 
 - **El botón de confirmar de `confirmAlert` se ve como la acción principal** (#247). Sin `variant: "destructive"` salía como texto simple, porque pedía una variante de `Button` que no existe. Cambia el aspecto de todos los avisos no destructivos.
