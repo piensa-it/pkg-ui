@@ -120,6 +120,9 @@ test.describe("Contraste de color sobre componentes renderizados", () => {
     await stabilize(page);
     await page.getByRole("button", { name: "Eliminar" }).click();
     await expect(page.getByRole("alertdialog")).toBeVisible();
+    // El foco empieza en la opción segura (#247). Se comprueba aquí y no en la
+    // prueba unitaria porque jsdom no reproduce el foco inicial del diálogo.
+    await expect(page.getByRole("button", { name: "Cancelar" })).toBeFocused();
     await expectNoContrastViolations(page);
   });
 

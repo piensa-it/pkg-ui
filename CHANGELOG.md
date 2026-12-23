@@ -33,6 +33,12 @@ arreglos es un cambio incompatible: subir es seguro.
   desde **1.6.0** (#217). Si ocultabas la navegación en ese rango con un
   breakpoint propio, quítalo: ahora colapsa solo cuando el contenido no cabe.
 
+## [Unreleased]
+
+### Fixed
+
+- **El botón de confirmar de `confirmAlert` se ve como la acción principal** (#247). Sin `variant: "destructive"` salía como texto simple, porque pedía una variante de `Button` que no existe. Cambia el aspecto de todos los avisos no destructivos.
+
 ## [2.1.0] - 2026-12-22
 
 ### Added

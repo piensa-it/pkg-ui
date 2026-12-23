@@ -3,7 +3,7 @@ import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
 import { Portal } from "@ark-ui/react/portal";
 
 import { cn } from "@/lib/utils";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { backdropAnimation, dialogContentAnimation, elevationRing, overlayBackdrop } from "@/lib/style-helpers";
 import { actionFooterVariants } from "@/lib/recipes/action-footer";
 
@@ -133,7 +133,7 @@ function AlertDialogHost() {
                 </Button>
               </ArkDialog.CloseTrigger>
               <Button
-                variant={(current?.variant === "destructive" ? "destructive" : "default") as ButtonProps["variant"]}
+                variant={current?.variant === "destructive" ? "destructive" : "solid"}
                 onClick={() => {
                   current?.onConfirm();
                   close();

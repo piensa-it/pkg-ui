@@ -155,3 +155,27 @@ describe("alert-dialog · confirmAlert / AlertDialogHost", () => {
     expect(screen.queryByText("Primero")).not.toBeInTheDocument();
   });
 });
+
+describe("alert-dialog · aspecto del botón de confirmar (#247)", () => {
+  async function abrir(variant?: "default" | "destructive") {
+    render(<AlertDialogHost />);
+    confirmAlert({ title: "¿Seguro?", variant, onConfirm: vi.fn() });
+    const dialogo = await screen.findByRole("alertdialog");
+    return {
+      confirmar: within(dialogo).getByRole("button", { name: "Aceptar" }),
+      cancelar: within(dialogo).getByRole("button", { name: "Cancelar" }),
+    };
+  }
+
+  it.each([undefined, "default"] as const)("con variant %s es la acción principal y Cancelar conserva el borde", async (variant) => {
+    const { confirmar, cancelar } = await abrir(variant);
+    expect(confirmar).toHaveClass("bg-primary", "text-primary-foreground");
+    expect(cancelar).toHaveClass("border-input");
+  });
+
+  it("con variant destructive lleva el color destructivo", async () => {
+    const { confirmar } = await abrir("destructive");
+    expect(confirmar).toHaveClass("bg-destructive");
+    expect(confirmar).not.toHaveClass("bg-primary");
+  });
+});
